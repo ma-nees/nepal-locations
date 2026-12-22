@@ -39,6 +39,33 @@ const ID_PATTERNS = {
   locality: /^NP-LOC-\d{4}$/,
 };
 
+const VALID_LOCALITY_TYPES = new Set([
+  "village",
+  "tole",
+  "settlement",
+  "chowk",
+  "town",
+  "landmark",
+]);
+
+function classifyIssue(issue: ValidationIssue): ValidationIssue {
+  if (issue.category) return issue;
+  if (issue.severity === "error") {
+    return { ...issue, category: "invalid_record" };
+  }
+  if (issue.severity === "info") {
+    return { ...issue, category: "expected" };
+  }
+  if (
+    issue.code === "MISSING_LOCALITY_NEPALI_NAME" ||
+    issue.code === "UNVERIFIED_LOCALITY" ||
+    issue.code === "MISSING_LOCALITY_PROVENANCE"
+  ) {
+    return { ...issue, category: "requires_verification" };
+  }
+  return { ...issue, category: "data_quality_issue" };
+}
+
 /**
  * Validates country-level metadata and aggregate totals.
  */
@@ -532,6 +559,56 @@ export function validateLocalities(
       });
     }
 
+    if (!VALID_LOCALITY_TYPES.has(loc.type)) {
+      issues.push({
+        severity: "error",
+        code: "INVALID_LOCALITY_TYPE",
+        entityType: "locality",
+        entityId: loc.id,
+        message: `Locality "${loc.id}" has invalid type "${String(loc.type)}".`,
+      });
+    }
+
+    if (loc.postalCode !== undefined && !/^\d{5}$/.test(loc.postalCode)) {
+      issues.push({
+        severity: "error",
+        code: "INVALID_POSTAL_CODE",
+        entityType: "locality",
+        entityId: loc.id,
+        message: `Locality "${loc.id}" has invalid 5-digit postalCode "${loc.postalCode}".`,
+      });
+    }
+
+    if (loc.coordinates !== undefined) {
+      const { latitude, longitude } = loc.coordinates;
+      if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+      ) {
+        issues.push({
+          severity: "error",
+          code: "INVALID_COORDINATES",
+          entityType: "locality",
+          entityId: loc.id,
+          message: `Locality "${loc.id}" has invalid coordinates.`,
+        });
+      }
+    }
+
+    if (!loc.source?.trim() || !loc.verificationDate?.trim()) {
+      issues.push({
+        severity: "warning",
+        code: "MISSING_LOCALITY_PROVENANCE",
+        entityType: "locality",
+        entityId: loc.id,
+        message: `Locality "${loc.id}" (${loc.name}) is missing source or verificationDate.`,
+      });
+    }
+
     const muni = municipalityMap.get(loc.municipalityId);
     if (!muni) {
       issues.push({
@@ -647,7 +724,7 @@ export function validateDatasets(
     ...distIssues,
     ...muniIssues,
     ...locIssues,
-  ];
+  ].map(classifyIssue);
 
   const errors = allIssues.filter((i) => i.severity === "error");
   const warnings = allIssues.filter((i) => i.severity === "warning");

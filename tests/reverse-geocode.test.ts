@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  matchReverseGeocodeDetailed,
   matchReverseGeocodeToNepal,
   type NominatimAddress,
 } from "../src/index.js";
@@ -86,5 +87,44 @@ describe("matchReverseGeocodeToNepal", () => {
       tole: "",
       street: "",
     });
+  });
+
+  it("returns detailed provenance, candidates, and missingFields from matchReverseGeocodeDetailed", () => {
+    const detailed = matchReverseGeocodeDetailed({
+      city: "Sunkoshi",
+    });
+    expect(detailed.ambiguous.municipality).toBe(true);
+    expect(detailed.candidates.length).toBeGreaterThan(1);
+    expect(detailed.confidence).toBe(0.3);
+    expect(detailed.missingFields).toContain("state");
+    expect(detailed.missingFields).toContain("district");
+
+    const exact = matchReverseGeocodeDetailed({
+      state: "Bagmati Province",
+      district: "Kathmandu",
+      city: "Kathmandu",
+      suburb: "Lazimpat",
+      road: "Lazimpat Road",
+    });
+    expect(exact.matchMethod).toBe("exact");
+    expect(exact.confidence).toBe(1.0);
+    expect(exact.levels.province.method).toBe("exact");
+    expect(exact.levels.district.method).toBe("exact");
+    expect(exact.levels.municipality.method).toBe("exact");
+    expect(exact.levels.locality.method).toBe("exact");
+    expect(exact.matched.province?.id).toBe("NP-P3");
+    expect(exact.matched.locality?.name).toBe("Lazimpat");
+    expect(exact.unmatched).toEqual({});
+
+    // Independent per-level methods: exact province + fuzzy municipality
+    const mixed = matchReverseGeocodeDetailed({
+      state: "Bagmati Province",
+      district: "Kathmandu",
+      city: "Kathmandu Metro Area",
+    });
+    expect(mixed.levels.province.method).toBe("exact");
+    expect(mixed.levels.municipality.method).toBe("fuzzy");
+    expect(mixed.matchMethod).toBe("fuzzy");
+    expect(mixed.confidence).toBe(0.6);
   });
 });

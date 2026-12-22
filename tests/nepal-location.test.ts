@@ -20,8 +20,10 @@ import {
   getWardById,
   getWards,
   matchReverseGeocodeToNepal,
+  NEPAL_APPROXIMATE_BOUNDS,
   paginate,
   validateAddress,
+  validateCoordinates,
 } from "../src/index.js";
 
 describe("nepal-locations administrative hierarchy", () => {
@@ -89,6 +91,15 @@ describe("nepal-locations administrative hierarchy", () => {
     expect(allDistricts.every((d) => /^\d{5}$/.test(d.postalCode ?? ""))).toBe(true);
     expect(getDistrictByName("काठमाडौँ")?.id).toBe(ktm?.id);
     expect(getDistrictByName("EasternRukum")?.name).toBe("Eastern Rukum");
+    expect(getDistrictById("NP-D08")?.name).toBe("Panchthar");
+    expect(getDistrictById("NP-D32")?.name).toBe("Ramechhap");
+    expect(getDistrictById("NP-D44")?.name).toBe("Parbat");
+    expect(getDistrictById("NP-D74")?.name).toBe("Achham");
+    // Backward-compatible legacy spelling aliases
+    expect(getDistrictByName("Pachthar")?.id).toBe("NP-D08");
+    expect(getDistrictByName("Ramechap")?.id).toBe("NP-D32");
+    expect(getDistrictByName("Parwat")?.id).toBe("NP-D44");
+    expect(getDistrictByName("Acham")?.id).toBe("NP-D74");
     expect(getDistrictById("NP-D999")).toBeUndefined();
   });
 
@@ -151,6 +162,25 @@ describe("nepal-locations administrative hierarchy", () => {
     expect(paginated.items).toHaveLength(17);
     expect(paginated.total).toBe(77);
     expect(paginated.hasMore).toBe(false);
+
+    const nanPaginated = paginate(getProvinces(), {
+      limit: Number.NaN,
+      offset: Number.NaN,
+    });
+    expect(nanPaginated.items).toHaveLength(7);
+    expect(nanPaginated.offset).toBe(0);
+
+    const edgePaginated = paginate([], {
+      limit: -5,
+      offset: Number.POSITIVE_INFINITY,
+    });
+    expect(edgePaginated.items).toEqual([]);
+    expect(edgePaginated.hasMore).toBe(false);
+    expect(getDistricts({ provinceName: "Bagmati Province", limit: 3.9 })).toHaveLength(3);
+    expect(getDistricts({ provinceName: "Unknown" })).toEqual([]);
+    expect(getMunicipalities({ districtName: "Kathmandu" }).length).toBeGreaterThan(0);
+    expect(getMunicipalities({ districtName: "Unknown" })).toEqual([]);
+    expect(getLocalities({ wardNumber: 999 })).toEqual([]);
   });
 
   it("retrieves localities separately from administrative divisions", () => {
@@ -246,12 +276,83 @@ describe("NepalAddress model & reverse geocoding", () => {
     ).toThrow(/Invalid Nepal address/);
   });
 
-  it("enforces immutable data access and handles null/undefined inputs safely", () => {
+  it("enforces runtime immutability across all data-returning functions", () => {
     const country = getCountry();
     expect(Object.isFrozen(country)).toBe(true);
     const provinces = getProvinces();
     expect(Object.isFrozen(provinces[0])).toBe(true);
+    const ward = getWard("NP-M2701", 1)!;
+    expect(Object.isFrozen(ward)).toBe(true);
+    expect(() => {
+      (ward as unknown as { name: string }).name = "Mutated";
+    }).toThrow(TypeError);
+  });
 
+  it("validates coordinates globally and against Nepal approximate bounds", () => {
+    const ktm = validateCoordinates(
+      { latitude: 27.7172, longitude: 85.324 },
+      { checkNepalBounds: true },
+    );
+    expect(ktm.globallyValid).toBe(true);
+    expect(ktm.withinNepalBounds).toBe(true);
+    expect(ktm.valid).toBe(true);
+
+    const delhi = validateCoordinates(
+      { latitude: 28.6139, longitude: 77.209 },
+      { requireNepalBounds: true },
+    );
+    expect(delhi.globallyValid).toBe(true);
+    expect(delhi.withinNepalBounds).toBe(false);
+    expect(delhi.valid).toBe(false);
+
+    expect(
+      validateCoordinates({ latitude: 95, longitude: 85 }).globallyValid,
+    ).toBe(false);
+    expect(
+      validateCoordinates({ latitude: 27, longitude: 190 }).globallyValid,
+    ).toBe(false);
+    expect(
+      validateCoordinates({ latitude: Number.POSITIVE_INFINITY, longitude: 85 })
+        .globallyValid,
+    ).toBe(false);
+    // Swapped lat/lng (outside Nepal bounds)
+    expect(
+      validateCoordinates({ latitude: 85.324, longitude: 27.7172 })
+        .withinNepalBounds,
+    ).toBe(false);
+    // Partial coordinate object
+    expect(
+      validateCoordinates({ latitude: 27.7 } as unknown as {
+        latitude: number;
+        longitude: number;
+      }).valid,
+    ).toBe(false);
+    expect(validateCoordinates(null).valid).toBe(false);
+    expect(validateCoordinates(undefined).valid).toBe(false);
+    expect(
+      validateCoordinates({
+        latitude: NEPAL_APPROXIMATE_BOUNDS.minLat,
+        longitude: NEPAL_APPROXIMATE_BOUNDS.minLng,
+      }).withinNepalBounds,
+    ).toBe(true);
+
+    const addrOut = validateAddress(
+      {
+        provinceId: "NP-P3",
+        districtName: "Kathmandu",
+        municipalityName: "Kathmandu Metropolitan City",
+        wardNumber: 1,
+        coordinates: { latitude: 28.6139, longitude: 77.209 },
+      },
+      { requireNepalBounds: true },
+    );
+    expect(addrOut.valid).toBe(false);
+    expect(addrOut.errors.some((e) => e.code === "COORDINATES_OUTSIDE_NEPAL")).toBe(
+      true,
+    );
+  });
+
+  it("handles null/undefined inputs and empty filters safely", () => {
     expect(getProvinceById(undefined as unknown as string)).toBeUndefined();
     expect(getDistrictById(null as unknown as string)).toBeUndefined();
     expect(getMunicipalityById(undefined as unknown as string)).toBeUndefined();
@@ -287,5 +388,42 @@ describe("NepalAddress model & reverse geocoding", () => {
         coordinates: { latitude: Number.NaN, longitude: 85.3 },
       }).valid,
     ).toBe(false);
+
+    // Additional validateAddress error branches
+    expect(validateAddress(null as unknown as Parameters<typeof validateAddress>[0]).valid).toBe(false);
+    expect(
+      validateAddress({
+        provinceId: "BAD-PROV",
+        districtId: "BAD-DIST",
+        municipalityId: "BAD-MUNI",
+        wardNumber: 1,
+      }).errors.map((e) => e.code),
+    ).toEqual(
+      expect.arrayContaining([
+        "INVALID_PROVINCE_ID",
+        "INVALID_DISTRICT_ID",
+        "INVALID_MUNICIPALITY_ID",
+      ]),
+    );
+    expect(
+      validateAddress({
+        provinceName: "NoSuchProvince",
+        districtName: "NoSuchDistrict",
+        municipalityName: "NoSuchMuni",
+        wardNumber: 1,
+      }).errors.map((e) => e.code),
+    ).toEqual(
+      expect.arrayContaining([
+        "INVALID_PROVINCE_NAME",
+        "INVALID_DISTRICT_NAME",
+        "INVALID_MUNICIPALITY_NAME",
+      ]),
+    );
+    expect(
+      validateAddress({
+        municipalityName: "Sunkoshi",
+        wardNumber: 1,
+      }).errors.some((e) => e.code === "AMBIGUOUS_MUNICIPALITY_NAME"),
+    ).toBe(true);
   });
 });

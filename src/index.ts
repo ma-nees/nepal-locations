@@ -3,8 +3,11 @@ export type {
   AddressValidationIssue,
   AddressValidationResult,
   Coordinates,
+  CoordinateValidationOptions,
+  CoordinateValidationResult,
   Country,
   DatasetMetadata,
+  DetailedReverseGeocodeResult,
   District,
   DistrictFilter,
   EcologicalBelt,
@@ -22,10 +25,14 @@ export type {
   NominatimAddress,
   PaginatedResult,
   PaginationOptions,
+  ProvenanceConfidence,
   Province,
+  ReverseGeocodeCandidate,
+  ReverseGeocodeLevelMatch,
   ReverseGeocodeResult,
   SearchOptions,
   SearchResultItem,
+  ValidationCategory,
   ValidationIssue,
   ValidationReport,
   VerificationStatus,
@@ -59,8 +66,11 @@ export { searchLocations } from "./services/search.js";
 export {
   createNepalAddress,
   formatNepalAddress,
+  matchReverseGeocodeDetailed,
   matchReverseGeocodeToNepal,
+  NEPAL_APPROXIMATE_BOUNDS,
   validateAddress,
+  validateCoordinates,
 } from "./address-model.js";
 
 // Utilities
