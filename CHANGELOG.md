@@ -1,22 +1,27 @@
-# Changelog
+<div align="center">
 
-All notable changes to `nepal-locations` will be documented in this file.
+# 📝 Changelog
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to **`nepal-locations`** are documented in this file.
 
-## [1.0.0] - 2026-12-22
+[![SemVer](https://img.shields.io/badge/Versioning-SemVer_2.0.0-3B82F6?style=for-the-badge)](https://semver.org/)
+[![Keep a Changelog](https://img.shields.io/badge/Format-Keep_a_Changelog-10B981?style=for-the-badge)](https://keepachangelog.com/en/1.1.0/)
 
-### Added
-- Complete, verified Nepal administrative hierarchy dataset:
-  - 1 Country (`NP`)
-  - 7 Provinces (English & Nepali)
-  - 77 Districts (English & Nepali)
-  - 753 Local Levels: 6 Metropolitan Cities, 11 Sub-Metropolitan Cities, 276 Municipalities, 460 Rural Municipalities (English & Nepali)
-  - 6,743 Wards (deterministic `Ward` records per municipality)
-- Separate curated `localities` dataset for toles, chowks, towns, villages, settlements, and landmarks with explicit `verificationStatus` and `source` metadata.
-- Zero-dependency TypeScript API (`getCountry`, `getProvinces`, `getProvinceById`, `getProvinceByName`, `getDistricts`, `getDistrictById`, `getDistrictByName`, `getMunicipalities`, `getMunicipalityById`, `getMunicipalitiesByName`, `getWards`, `getWard`, `getLocalities`, `searchLocations`).
-- Strongly typed `NepalAddress` model with `validateAddress`, `createNepalAddress`, `formatNepalAddress`, and `matchReverseGeocodeToNepal`.
-- Subpath exports (`nepal-locations/data/provinces`, `nepal-locations/data/districts`, `nepal-locations/data/municipalities`, `nepal-locations/data/localities`, `nepal-locations/address`) for tree-shaking and minimal bundle footprint.
-- Dataset integrity validator (`validateDatasets` and `npm run validate:data`).
-- Full ESM, CommonJS, and TypeScript declaration builds.
+</div>
+
+---
+
+## [1.0.0] — 2026-12-22
+
+### ✨ Added
+- **Complete Verified Administrative Dataset:**
+  - `1` Country (`NP`)
+  - `7` Provinces (English & नेपाली)
+  - `77` Districts (English & नेपाली)
+  - `753` Local Levels: `6` Metropolitan Cities, `11` Sub-Metropolitan Cities, `276` Municipalities, `460` Rural Municipalities (English & नेपाली, including normalized `गाउँपालिका`)
+  - `6,743` Wards (deterministic `Ward` records per municipality)
+- **Separate Locality Dataset (`src/data/localities.json`):** `87` curated urban toles, chowks, towns, and landmarks with explicit `verificationStatus` and `source` metadata.
+- **Zero-Dependency TypeScript API:** `getCountry`, `getDatasetMetadata`, `getProvinces`, `getProvinceById`, `getProvinceByName`, `getDistricts`, `getDistrictById`, `getDistrictByName`, `getMunicipalities`, `getMunicipalityById`, `getMunicipalitiesByName`, `getMunicipalityByName`, `getWards`, `getWard`, `getWardById`, `getLocalities`, `getLocalityById`, `searchLocations`.
+- **Address Model & Reverse Geocoding:** Strongly typed `NepalAddress` with `validateAddress`, `createNepalAddress`, `formatNepalAddress` (EN/NP), and `matchReverseGeocodeToNepal`.
+- **Tree-Shakeable Subpath Exports:** `nepal-locations/address`, `nepal-locations/data/country`, `nepal-locations/data/provinces`, `nepal-locations/data/districts`, `nepal-locations/data/municipalities`, `nepal-locations/data/localities`.
+- **Immutable Access & Validation:** Deep-frozen datasets, `validateDatasets`, `npm run validate:data`, ESM + CommonJS + `.d.ts` / `.d.cts` builds, and Vitest test suites.

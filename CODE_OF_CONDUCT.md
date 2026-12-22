@@ -1,20 +1,35 @@
-# Contributor Covenant Code of Conduct
+<div align="center">
 
-## Our Pledge
+# 📜 Contributor Covenant Code of Conduct
 
-We pledge to make participation in `nepal-locations` a welcoming, respectful, and harassment-free experience for everyone, regardless of background or identity.
+[![Community](https://img.shields.io/badge/Community-Welcoming_%26_Respectful-6366F1?style=for-the-badge)](./CONTRIBUTING.md)
 
-## Expected Behavior
+</div>
 
-- Be respectful, constructive, and empathetic in issues, pull requests, and reviews.
-- Focus on what is best for the community and data accuracy.
-- Credit sources and contributors fairly.
+---
 
-## Unacceptable Behavior
+## 🌟 Our Pledge
+
+We pledge to make participation in **`nepal-locations`** a welcoming, respectful, and harassment-free experience for everyone, regardless of background, experience level, or identity.
+
+---
+
+## ✅ Expected Behavior
+
+- Be respectful, constructive, and empathetic in issues, pull requests, and code reviews.
+- Focus on what is best for the community and geographical data accuracy.
+- Credit data sources and contributors fairly.
+
+---
+
+## 🚫 Unacceptable Behavior
 
 - Harassment, derogatory comments, personal attacks, or discriminatory language.
-- Publishing private information without consent.
+- Publishing private or personal information without explicit consent.
+- Submitting fabricated or deliberately misleading location data.
 
-## Enforcement
+---
 
-Project maintainers may remove or reject contributions and comments that violate this Code of Conduct. Report concerns to the repository maintainers.
+## ⚖️ Enforcement
+
+Project maintainers may remove, edit, or reject contributions and comments that violate this Code of Conduct. Please report concerns privately to the repository maintainers via [GitHub Security Advisories](https://github.com/ma-nees/nepal-locations/security/advisories/new) or repository contact channels.
