@@ -28,6 +28,7 @@ jobs:
       - run: npm run lint
       - run: npm run test:run
       - run: npm run build
+      - run: npm run test:consumers
 
       - name: Verify tag matches package.json version and is not already published
         shell: bash
