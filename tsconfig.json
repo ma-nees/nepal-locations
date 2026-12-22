@@ -23,5 +23,5 @@
     "rootDir": "."
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"],
-  "exclude": ["node_modules", "dist", "address-modal.tsx", "nepal-locations.ts", "nepal-locations.test.ts"]
+  "exclude": ["node_modules", "dist"]
 }

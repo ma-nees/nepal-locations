@@ -5,13 +5,7 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: [
-      "dist/**",
-      "node_modules/**",
-      "address-modal.tsx",
-      "nepal-locations.ts",
-      "nepal-locations.test.ts",
-    ],
+    ignores: ["dist/**", "node_modules/**"],
   },
   {
     rules: {
