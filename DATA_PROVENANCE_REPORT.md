@@ -14,7 +14,7 @@
 
 2. **Independently Verified Locality Record (`1` of `87`):**
    - `NP-LOC-0087`: **Bhairahawa** (`भैरहवा`) in Siddharthanagar Municipality, Rupandehi (`NP-D49`).
-   - **Status:** `verificationStatus: "verified"`, `postalCode: "32900"`, `verificationMethod: "postal-and-municipal-registry"`, `confidence: "high"`, `verificationDate: "2026-12-22"`.
+   - **Status:** `verificationStatus: "verified"`, `postalCode: "32900"`, `sourceUrl: "https://www.siddharthanagarmun.gov.np/"`, `verificationMethod: "postal-and-municipal-registry"`, `confidence: "high"`, `verificationDate: "2026-12-22"`.
 
 3. **Curated, Not Independently Verified Locality Records (`86` of `87`):**
    - `NP-LOC-0001`–`NP-LOC-0086`: Well-known urban toles, chowks, and landmarks across 14 major cities/municipalities.

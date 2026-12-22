@@ -29,6 +29,7 @@ jobs:
       - run: npm run lint
       - run: npm run test:coverage
       - run: npm run build
+      - run: npm run test:consumers
       - run: npm pack --dry-run
 
       - name: Verify ESM & CommonJS built entry points

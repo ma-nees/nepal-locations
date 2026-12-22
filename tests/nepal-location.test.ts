@@ -350,6 +350,32 @@ describe("NepalAddress model & reverse geocoding", () => {
     expect(addrOut.errors.some((e) => e.code === "COORDINATES_OUTSIDE_NEPAL")).toBe(
       true,
     );
+
+    // Invalid custom bounds
+    expect(
+      validateCoordinates(
+        { latitude: 27.7, longitude: 85.3 },
+        { bounds: { minLat: 30, maxLat: 26, minLng: 80, maxLng: 88 } },
+      ).valid,
+    ).toBe(false);
+    expect(
+      validateCoordinates(
+        { latitude: 27.7, longitude: 85.3 },
+        { bounds: { minLat: 26, maxLat: 30, minLng: 88, maxLng: 80 } },
+      ).valid,
+    ).toBe(false);
+    expect(
+      validateCoordinates(
+        { latitude: 27.7, longitude: 85.3 },
+        { bounds: { minLat: Number.NaN, maxLat: 30, minLng: 80, maxLng: 88 } },
+      ).valid,
+    ).toBe(false);
+    expect(
+      validateCoordinates(
+        { latitude: 27.7, longitude: 85.3 },
+        { bounds: { minLat: -95, maxLat: 30, minLng: 80, maxLng: 88 } },
+      ).valid,
+    ).toBe(false);
   });
 
   it("handles null/undefined inputs and empty filters safely", () => {

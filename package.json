@@ -113,6 +113,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:consumers": "tsx scripts/test-consumers.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests scripts",
     "validate:data": "tsx scripts/validate-data.ts",

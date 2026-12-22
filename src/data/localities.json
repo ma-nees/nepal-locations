@@ -1128,6 +1128,7 @@
     "postalCode": "32900",
     "verificationStatus": "verified",
     "source": "Nepal Postal Service / Siddharthanagar Municipality",
+    "sourceUrl": "https://www.siddharthanagarmun.gov.np/",
     "verificationDate": "2026-12-22",
     "verificationMethod": "postal-and-municipal-registry",
     "confidence": "high"

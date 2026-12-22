@@ -89,6 +89,36 @@ export function validateCoordinates(
     };
   }
 
+  if (options?.bounds !== undefined) {
+    const b = options.bounds;
+    if (
+      !b ||
+      typeof b !== "object" ||
+      typeof b.minLat !== "number" ||
+      typeof b.maxLat !== "number" ||
+      typeof b.minLng !== "number" ||
+      typeof b.maxLng !== "number" ||
+      !Number.isFinite(b.minLat) ||
+      !Number.isFinite(b.maxLat) ||
+      !Number.isFinite(b.minLng) ||
+      !Number.isFinite(b.maxLng) ||
+      b.minLat < -90 ||
+      b.maxLat > 90 ||
+      b.minLat > b.maxLat ||
+      b.minLng < -180 ||
+      b.maxLng > 180 ||
+      b.minLng > b.maxLng
+    ) {
+      return {
+        globallyValid: true,
+        withinNepalBounds: false,
+        valid: false,
+        message:
+          "Invalid custom coordinate bounds: minLat/maxLat must be finite within [-90, 90] (minLat <= maxLat) and minLng/maxLng within [-180, 180] (minLng <= maxLng).",
+      };
+    }
+  }
+
   const bounds = options?.bounds ?? NEPAL_APPROXIMATE_BOUNDS;
   const withinNepalBounds =
     latitude >= bounds.minLat &&

@@ -9,9 +9,9 @@
 
 | File | % Stmts | % Branch | % Funcs | % Lines | Notes |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| **All files** | **84.84** | **82.33** | **100** | **84.84** | `src/index.ts`, `country.ts`, `district.ts`, `province.ts`, `normalize.ts` at 100% Stmts |
+| **All files** | **85.06** | **82.69** | **100** | **85.06** | `src/index.ts`, `country.ts`, `district.ts`, `province.ts`, `normalize.ts` at 100% Stmts |
 | `src/index.ts` | 100.00 | 100.00 | 100.00 | 100.00 | — |
-| `src/address-model.ts` | 89.29 | 84.04 | 100.00 | 89.29 | Remaining uncovered lines are rare defensive mismatch branches |
+| `src/address-model.ts` | 89.70 | 84.74 | 100.00 | 89.70 | Remaining uncovered lines are rare defensive mismatch branches |
 | `src/services/country.ts` | 100.00 | 100.00 | 100.00 | 100.00 | — |
 | `src/services/district.ts` | 100.00 | 87.09 | 100.00 | 100.00 | — |
 | `src/services/locality.ts` | 91.11 | 85.71 | 100.00 | 91.11 | — |
