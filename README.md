@@ -109,6 +109,22 @@ flowchart LR
 | **Local Level** | `753` | `NP-M{district}{index}` | Kathmandu Metropolitan City / काठमाण्डौं महानगरपालिका |
 | **Ward** | `6,743` | `{municipalityId}-W{nn}` | Ward No. 1 / वडा नं. १ |
 
+<details>
+<summary><strong>📊 View All 7 Provinces Breakdown (Districts, Local Levels &amp; Wards)</strong></summary>
+
+| ID | Province | नेपाली | Headquarters | Districts | Local Levels | Wards |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: |
+| `NP-P1` | Koshi Province | कोशी प्रदेश | Biratnagar | 14 | 137 | 1,157 |
+| `NP-P2` | Madhesh Province | मधेश प्रदेश | Janakpur | 8 | 136 | 1,271 |
+| `NP-P3` | Bagmati Province | बागमती प्रदेश | Hetauda | 13 | 119 | 1,121 |
+| `NP-P4` | Gandaki Province | गण्डकी प्रदेश | Pokhara | 11 | 85 | 759 |
+| `NP-P5` | Lumbini Province | लुम्बिनी प्रदेश | Deukhuri | 12 | 109 | 983 |
+| `NP-P6` | Karnali Province | कर्णाली प्रदेश | Birendranagar | 10 | 79 | 718 |
+| `NP-P7` | Sudurpashchim Province | सुदूरपश्चिम प्रदेश | Godawari | 9 | 88 | 734 |
+| **Total** | **Nepal** | **नेपाल** | **Kathmandu** | **77** | **753** | **6,743** |
+
+</details>
+
 ---
 
 ## 💡 Interactive Examples

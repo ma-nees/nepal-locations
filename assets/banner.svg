@@ -1,102 +1,169 @@
-<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="400" viewBox="0 0 1200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090D16"/>
-      <stop offset="50%" stop-color="#11192C"/>
-      <stop offset="100%" stop-color="#1A1025"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="48%" stop-color="#0D1426"/>
+      <stop offset="100%" stop-color="#190E24"/>
     </linearGradient>
-    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 90) rotate(35) scale(380 220)">
-      <stop stop-color="#DC143C" stop-opacity="0.32"/>
+
+    <radialGradient id="crimsonAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(230 110) rotate(25) scale(460 260)">
+      <stop stop-color="#DC143C" stop-opacity="0.34"/>
       <stop offset="1" stop-color="#DC143C" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 270) rotate(-25) scale(420 240)">
-      <stop stop-color="#003893" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#003893" stop-opacity="0"/>
+
+    <radialGradient id="blueAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 240) rotate(-20) scale(440 280)">
+      <stop stop-color="#2563EB" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
     </linearGradient>
+
+    <linearGradient id="glassBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#FB7185" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.32"/>
+    </linearGradient>
+
     <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#DC143C"/>
-      <stop offset="50%" stop-color="#FF5E7E"/>
-      <stop offset="100%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
+
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF335C"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+
     <filter id="shadow3d" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000000" flood-opacity="0.65"/>
     </filter>
-    <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#DC143C" flood-opacity="0.45"/>
+
+    <filter id="neonPin" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#F43F5E" stop-opacity="0.6"/>
     </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="1200" height="360" rx="24" fill="url(#glow1)"/>
-  <rect width="1200" height="360" rx="24" fill="url(#glow2)"/>
+  <!-- Deep Space Background -->
+  <rect width="1200" height="400" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="400" rx="26" fill="url(#crimsonAura)"/>
+  <rect width="1200" height="400" rx="26" fill="url(#blueAura)"/>
 
-  <!-- Subtle perspective grid -->
-  <g opacity="0.08" stroke="#94A3B8" stroke-width="1">
-    <path d="M0 280 L1200 280"/>
-    <path d="M0 315 L1200 315"/>
-    <path d="M180 245 L40 360"/>
-    <path d="M380 245 L290 360"/>
-    <path d="M600 245 L600 360"/>
-    <path d="M820 245 L910 360"/>
-    <path d="M1020 245 L1160 360"/>
+  <!-- 3D Perspective Floor Grid -->
+  <g opacity="0.11" stroke="#94A3B8" stroke-width="1">
+    <path d="M0 305 L1200 305"/>
+    <path d="M0 340 L1200 340"/>
+    <path d="M0 375 L1200 375"/>
+    <path d="M220 270 L40 400"/>
+    <path d="M410 270 L295 400"/>
+    <path d="M600 270 L600 400"/>
+    <path d="M790 270 L905 400"/>
+    <path d="M980 270 L1160 400"/>
   </g>
 
-  <!-- 3D Himalayan silhouette -->
-  <path d="M0 310 L140 245 L230 275 L340 215 L440 265 L560 195 L665 255 L780 205 L900 260 L1030 220 L1200 295 L1200 360 L0 360 Z" fill="#0F172A" opacity="0.65"/>
-  <path d="M0 325 L190 270 L300 295 L430 240 L540 285 L680 230 L810 280 L960 245 L1110 290 L1200 270 L1200 360 L0 360 Z" fill="#0B1120" opacity="0.85"/>
+  <!-- 3D Dual-Lit Himalayan Range -->
+  <g opacity="0.9">
+    <!-- Far peaks -->
+    <polygon points="80,340 230,235 310,340" fill="#1E293B"/>
+    <polygon points="230,235 310,340 250,340" fill="#0F172A"/>
+    <polygon points="230,235 204,254 228,259 248,250" fill="#E2E8F0" opacity="0.45"/>
+
+    <polygon points="420,345 610,195 760,345" fill="#1E293B"/>
+    <polygon points="610,195 760,345 645,345" fill="#0B1120"/>
+    <polygon points="610,195 572,226 605,232 636,220" fill="#F8FAFC" opacity="0.55"/>
+
+    <polygon points="860,350 1030,230 1190,350" fill="#1E293B"/>
+    <polygon points="1030,230 1190,350 1055,350" fill="#0F172A"/>
+    <polygon points="1030,230 998,253 1028,258 1053,247" fill="#E2E8F0" opacity="0.4"/>
+  </g>
+
+  <!-- Subtle Floating Stars / Nodes -->
+  <g fill="#E2E8F0" opacity="0.45">
+    <circle cx="95" cy="44" r="1.5"/>
+    <circle cx="485" cy="36" r="1.8"/>
+    <circle cx="775" cy="48" r="1.5"/>
+    <circle cx="1135" cy="64" r="2"/>
+    <circle cx="1090" cy="140" r="1.3"/>
+  </g>
 
   <!-- 3D Isometric Stacked Layer Cards (Right Side) -->
-  <g filter="url(#shadow3d)" transform="translate(815, 78)">
-    <!-- Bottom 3D layer: Wards -->
-    <g transform="translate(0, 128)">
-      <path d="M140 0 L280 44 L140 88 L0 44 Z" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
-      <path d="M0 44 L140 88 L140 100 L0 56 Z" fill="#0F172A"/>
-      <path d="M280 44 L140 88 L140 100 L280 56 Z" fill="#162238"/>
-      <text x="140" y="50" text-anchor="middle" fill="#7DD3FC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">6,743 WARDS</text>
+  <g filter="url(#shadow3d)" transform="translate(825, 96)">
+    <!-- Radar Pulse Ring under Stack -->
+    <ellipse cx="148" cy="212" rx="115" ry="30" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" fill="none">
+      <animate attributeName="rx" values="105;132;105" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.35;0.05;0.35" dur="4.2s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Layer 3 (Bottom): Wards -->
+    <g transform="translate(0, 140)">
+      <path d="M148 0 L296 46 L148 92 L0 46 Z" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.6"/>
+      <path d="M0 46 L148 92 L148 106 L0 60 Z" fill="#090F1D"/>
+      <path d="M296 46 L148 92 L148 106 L296 60 Z" fill="#16233D"/>
+      <text x="148" y="52" text-anchor="middle" fill="#7DD3FC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">6,743 WARDS</text>
     </g>
 
-    <!-- Middle 3D layer: 753 Local Levels -->
-    <g transform="translate(0, 64)">
-      <path d="M140 0 L280 44 L140 88 L0 44 Z" fill="#1E293B" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.5"/>
-      <path d="M0 44 L140 88 L140 100 L0 56 Z" fill="#111827"/>
-      <path d="M280 44 L140 88 L140 100 L280 56 Z" fill="#1B2541"/>
-      <text x="140" y="50" text-anchor="middle" fill="#C7D2FE" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">753 LOCAL LEVELS</text>
+    <!-- Layer 2 (Middle): Local Levels -->
+    <g transform="translate(0, 70)">
+      <path d="M148 0 L296 46 L148 92 L0 46 Z" fill="#171E36" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1.6"/>
+      <path d="M0 46 L148 92 L148 106 L0 60 Z" fill="#0E1324"/>
+      <path d="M296 46 L148 92 L148 106 L296 60 Z" fill="#1E284A"/>
+      <text x="148" y="52" text-anchor="middle" fill="#C7D2FE" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">753 LOCAL LEVELS</text>
     </g>
 
-    <!-- Top 3D layer: 7 Provinces & 77 Districts -->
+    <!-- Layer 1 (Top): Provinces & Districts -->
     <g transform="translate(0, 0)">
-      <path d="M140 0 L280 44 L140 88 L0 44 Z" fill="#27172E" stroke="#F43F5E" stroke-opacity="0.7" stroke-width="1.5"/>
-      <path d="M0 44 L140 88 L140 100 L0 56 Z" fill="#190E1F"/>
-      <path d="M280 44 L140 88 L140 100 L280 56 Z" fill="#221329"/>
-      <text x="140" y="50" text-anchor="middle" fill="#FDA4AF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">7 PROVINCES · 77 DISTRICTS</text>
+      <path d="M148 0 L296 46 L148 92 L0 46 Z" fill="#2A1228" stroke="#FB7185" stroke-opacity="0.82" stroke-width="1.8"/>
+      <path d="M0 46 L148 92 L148 106 L0 60 Z" fill="#1A0B19"/>
+      <path d="M296 46 L148 92 L148 106 L296 60 Z" fill="#241022"/>
+      <text x="148" y="52" text-anchor="middle" fill="#FECDD3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">7 PROVINCES · 77 DISTRICTS</text>
     </g>
 
-    <!-- Floating 3D Location Pin -->
-    <g filter="url(#pinShadow)" transform="translate(116, -34)">
-      <path d="M24 0C10.745 0 0 10.745 0 24C0 40.5 24 62 24 62C24 62 48 40.5 48 24C48 10.745 37.255 0 24 0Z" fill="#DC143C"/>
-      <circle cx="24" cy="23" r="9" fill="#FFF1F2"/>
+    <!-- Floating 3D Pin with gentle hover animation -->
+    <g filter="url(#neonPin)" transform="translate(122, -46)">
+      <animateTransform attributeName="transform" type="translate" values="122,-46; 122,-54; 122,-46" dur="3.4s" repeatCount="indefinite"/>
+      <path d="M26 0C11.64 0 0 11.64 0 26C0 44.5 26 68 26 68C26 68 52 44.5 52 26C52 11.64 40.36 0 26 0Z" fill="url(#pinGrad)"/>
+      <circle cx="26" cy="25" r="10" fill="#FFF1F2"/>
+      <circle cx="26" cy="25" r="4.5" fill="#DC143C"/>
     </g>
   </g>
 
-  <!-- Main Glassmorphic 3D Card (Left Side) -->
-  <g filter="url(#shadow3d)" transform="translate(56, 56)">
-    <rect width="690" height="248" rx="20" fill="url(#cardGrad)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
-    <rect x="32" y="34" width="168" height="28" rx="14" fill="#DC143C" fill-opacity="0.18" stroke="#FB7185" stroke-opacity="0.45"/>
-    <text x="116" y="52" text-anchor="middle" fill="#FDA4AF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">OFFLINE-FIRST · ZERO DEPS</text>
+  <!-- Main Glassmorphic 3D Hero Card (Left Side) -->
+  <g filter="url(#shadow3d)" transform="translate(52, 54)">
+    <rect width="716" height="292" rx="22" fill="url(#glassCard)" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-    <text x="32" y="114" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">nepal-locations</text>
-    <rect x="32" y="130" width="220" height="4" rx="2" fill="url(#accentBar)"/>
+    <!-- Top Pill -->
+    <rect x="34" y="30" width="224" height="28" rx="14" fill="#DC143C" fill-opacity="0.2" stroke="#FB7185" stroke-opacity="0.5"/>
+    <text x="146" y="48" text-anchor="middle" fill="#FECDD3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">OFFLINE-FIRST · ZERO RUNTIME DEPS</text>
 
-    <text x="32" y="168" fill="#CBD5E1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="400">
-      Complete Nepal geographical &amp; administrative data for JS &amp; TS
+    <!-- Title -->
+    <text x="34" y="114" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.2">nepal-locations</text>
+    <rect x="34" y="130" width="250" height="4.5" rx="2.25" fill="url(#accentBar)"/>
+
+    <!-- Subtitle -->
+    <text x="34" y="170" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="500">
+      Authoritative Nepal geographical &amp; administrative data for JS &amp; TS
     </text>
-    <text x="32" y="196" fill="#94A3B8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="500">
-      English + नेपाली · ESM &amp; CommonJS · Strict TypeScript · Address Validation
+    <text x="34" y="198" fill="#94A3B8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="500">
+      English + नेपाली · Strict TypeScript · ESM &amp; CommonJS · Address Validation
     </text>
+
+    <!-- Bottom 3D Stat Pills -->
+    <g transform="translate(34, 224)">
+      <rect x="0" y="0" width="136" height="40" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#F43F5E" stroke-opacity="0.38"/>
+      <text x="68" y="25" text-anchor="middle" fill="#FDA4AF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">7 Provinces</text>
+
+      <rect x="148" y="0" width="136" height="40" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#818CF8" stroke-opacity="0.38"/>
+      <text x="216" y="25" text-anchor="middle" fill="#C7D2FE" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">77 Districts</text>
+
+      <rect x="296" y="0" width="156" height="40" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.38"/>
+      <text x="374" y="25" text-anchor="middle" fill="#7DD3FC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">753 Local Levels</text>
+
+      <rect x="464" y="0" width="144" height="40" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#34D399" stroke-opacity="0.38"/>
+      <text x="536" y="25" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">6,743 Wards</text>
+    </g>
   </g>
 </svg>
