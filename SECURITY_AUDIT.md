@@ -1,7 +1,7 @@
 # Security Audit — `nepal-locations`
 
 **Date:** 2026-12-22  
-**Branch:** `feat/remediation-v1.1.0`
+**Branch:** `chore/release-1.0.0` (base `main`: `c77cacc`)
 
 ---
 

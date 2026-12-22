@@ -1,7 +1,7 @@
 # Engineering Excellence Roadmap & Gap Analysis — `nepal-locations`
 
-**Branch:** `feat/remediation-v1.1.0`  
-**Target:** `1.1.0` (backward-compatible with `1.0.0`)
+**Branch:** `chore/release-1.0.0` (base `main`: `c77cacc`)  
+**Target:** `1.0.0` (first public npm release)
 
 ---
 

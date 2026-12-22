@@ -1,8 +1,8 @@
 # Release Readiness Report — `nepal-locations`
 
 **Date:** 2026-12-22  
-**Branch:** `feat/remediation-v1.1.0`  
-**Package Version:** `1.0.0` (prepared for `1.1.0` / PR #8 review)
+**Branch:** `chore/release-1.0.0` (base `main`: `c77cacc`)  
+**Package Version:** `1.0.0` (first public npm release)
 
 ---
 
@@ -24,5 +24,5 @@
 
 ## 2. Verification & External Configuration Status
 - **Locally Verified:** Node.js `v22.13.1` (all tests, build, benchmarks, and ESM/CJS/TS consumer checks).
-- **CI Matrix:** GitHub Actions CI (`Node 18, 20, 22`) runs on push to `feat/remediation-v1.1.0`.
+- **CI Matrix:** GitHub Actions CI (`Node 18, 20, 22`) passed on `main` (`c77cacc`, run `51131334424`).
 - **External Setup Required for Publishing:** npm Trusted Publishing (OIDC) in `.github/workflows/publish.yml` requires configuring the Trusted Publisher on `npmjs.com` for `ma-nees/nepal-locations`.

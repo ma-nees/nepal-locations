@@ -1,8 +1,8 @@
 # Engineering Remediation Report — `nepal-locations`
 
 **Date:** 2026-12-22  
-**Branch:** `feat/remediation-v1.1.0` (branched from `main`, not pushed or published)  
-**Target Release:** `1.1.0` (backward-compatible)
+**Branch:** `chore/release-1.0.0` (base `main`: `c77cacc`)  
+**Target Release:** `1.0.0` (first public npm release)
 
 ---
 
@@ -73,4 +73,4 @@
 
 ## 4. Remaining Warnings & Release Readiness
 - **Remaining Warnings:** `86` `MISSING_LOCALITY_NEPALI_NAME` + `86` `UNVERIFIED_LOCALITY` (`requires_verification`) and `94` `info` notices (`expected`). Intentionally preserved until independent verification and Devanagari names are sourced.
-- **Release Readiness:** All quality gates pass on `feat/remediation-v1.1.0`. Ready for your review before merging to `main` or publishing.
+- **Release Readiness:** All quality gates pass for the `1.0.0` release. Ready for final approval before publishing.
