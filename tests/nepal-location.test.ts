@@ -12,6 +12,7 @@ import {
   getMunicipalities,
   getMunicipalitiesByName,
   getMunicipalityById,
+  getMunicipalityByName,
   getProvinceById,
   getProvinceByName,
   getProvinces,
@@ -106,6 +107,9 @@ describe("nepal-locations administrative hierarchy", () => {
     expect(ktmMetro?.wardCount).toBe(32);
     expect(getMunicipalityById(ktmMetro!.id)?.name).toBe(
       "Kathmandu Metropolitan City",
+    );
+    expect(getMunicipalityByName("Pokhara", undefined)?.name).toBe(
+      "Pokhara Metropolitan City",
     );
     expect(getMunicipalityById("NON-EXISTENT")).toBeUndefined();
   });

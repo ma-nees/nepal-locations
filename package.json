@@ -16,6 +16,14 @@
   ],
   "license": "MIT",
   "author": "Manish Sahani",
+  "homepage": "https://github.com/ma-nees/nepal-locations#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ma-nees/nepal-locations.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ma-nees/nepal-locations/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -23,39 +31,74 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./address": {
-      "types": "./dist/address-model.d.ts",
-      "import": "./dist/address-model.js",
-      "require": "./dist/address-model.cjs"
+      "import": {
+        "types": "./dist/address-model.d.ts",
+        "default": "./dist/address-model.js"
+      },
+      "require": {
+        "types": "./dist/address-model.d.cts",
+        "default": "./dist/address-model.cjs"
+      }
     },
     "./data/country": {
-      "types": "./dist/data/country.d.ts",
-      "import": "./dist/data/country.js",
-      "require": "./dist/data/country.cjs"
+      "import": {
+        "types": "./dist/data/country.d.ts",
+        "default": "./dist/data/country.js"
+      },
+      "require": {
+        "types": "./dist/data/country.d.cts",
+        "default": "./dist/data/country.cjs"
+      }
     },
     "./data/provinces": {
-      "types": "./dist/data/provinces.d.ts",
-      "import": "./dist/data/provinces.js",
-      "require": "./dist/data/provinces.cjs"
+      "import": {
+        "types": "./dist/data/provinces.d.ts",
+        "default": "./dist/data/provinces.js"
+      },
+      "require": {
+        "types": "./dist/data/provinces.d.cts",
+        "default": "./dist/data/provinces.cjs"
+      }
     },
     "./data/districts": {
-      "types": "./dist/data/districts.d.ts",
-      "import": "./dist/data/districts.js",
-      "require": "./dist/data/districts.cjs"
+      "import": {
+        "types": "./dist/data/districts.d.ts",
+        "default": "./dist/data/districts.js"
+      },
+      "require": {
+        "types": "./dist/data/districts.d.cts",
+        "default": "./dist/data/districts.cjs"
+      }
     },
     "./data/municipalities": {
-      "types": "./dist/data/municipalities.d.ts",
-      "import": "./dist/data/municipalities.js",
-      "require": "./dist/data/municipalities.cjs"
+      "import": {
+        "types": "./dist/data/municipalities.d.ts",
+        "default": "./dist/data/municipalities.js"
+      },
+      "require": {
+        "types": "./dist/data/municipalities.d.cts",
+        "default": "./dist/data/municipalities.cjs"
+      }
     },
     "./data/localities": {
-      "types": "./dist/data/localities.d.ts",
-      "import": "./dist/data/localities.js",
-      "require": "./dist/data/localities.cjs"
+      "import": {
+        "types": "./dist/data/localities.d.ts",
+        "default": "./dist/data/localities.js"
+      },
+      "require": {
+        "types": "./dist/data/localities.d.cts",
+        "default": "./dist/data/localities.cjs"
+      }
     }
   },
   "files": [
