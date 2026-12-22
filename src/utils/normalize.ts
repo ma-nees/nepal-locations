@@ -15,17 +15,19 @@ export function deepFreeze<T>(value: T): T {
 
 /**
  * Normalizes a string for case-insensitive bilingual comparison.
- * Preserves Unicode (including Devanagari) while collapsing whitespace.
+ * Applies Unicode NFC normalization, preserves Devanagari, and collapses whitespace.
  */
 export function normalizeText(value?: string): string {
-  return (value ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  if (typeof value !== "string") return "";
+  return value.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
 /**
  * Normalizes alphanumeric keys (e.g. "Eastern Rukum" -> "easternrukum").
  */
 export function normalizeKey(value?: string): string {
-  return (value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (typeof value !== "string") return "";
+  return value.normalize("NFC").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 const SEARCH_ALIASES: Record<string, string[]> = {

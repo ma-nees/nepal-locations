@@ -14,22 +14,35 @@ import {
 } from "../utils/normalize.js";
 
 function computeScore(
-  queries: readonly string[],
+  primaryQuery: string,
+  expandedQueries: readonly string[],
   candidates: Array<string | undefined>,
 ): number {
   let best = 0;
   for (const raw of candidates) {
-    if (!raw) continue;
+    if (typeof raw !== "string") continue;
     const val = normalizeText(raw);
     if (!val) continue;
-    for (const query of queries) {
-      if (val === query) return 100;
-      if (val.startsWith(query)) best = Math.max(best, 80);
-      else if (val.includes(query)) best = Math.max(best, 60);
+    if (val === primaryQuery) return 100;
+    if (val.startsWith(primaryQuery)) best = Math.max(best, 85);
+    else if (val.includes(primaryQuery)) best = Math.max(best, 65);
+
+    for (const query of expandedQueries) {
+      if (query === primaryQuery) continue;
+      if (val === query) best = Math.max(best, 90);
+      else if (val.startsWith(query)) best = Math.max(best, 75);
+      else if (val.includes(query)) best = Math.max(best, 55);
     }
   }
   return best;
 }
+
+const ENTITY_ORDER: Record<LocationEntityType, number> = {
+  province: 0,
+  district: 1,
+  municipality: 2,
+  locality: 3,
+};
 
 /**
  * Searches across Nepal's provinces, districts, municipalities, and localities
@@ -40,6 +53,7 @@ export function searchLocations(
   query: string,
   options?: SearchOptions,
 ): SearchResultItem[] {
+  if (typeof query !== "string") return [];
   const q = normalizeText(query);
   if (!q) return [];
   const queries = expandSearchQueries(q);
@@ -66,7 +80,7 @@ export function searchLocations(
   ) {
     for (const p of provinces) {
       if (provinceFilter && p.id.toUpperCase() !== provinceFilter) continue;
-      const score = computeScore(queries, [p.name, p.nameNp, p.headquarters, p.headquartersNp]);
+      const score = computeScore(q, queries, [p.name, p.nameNp, p.headquarters, p.headquartersNp]);
       if (score > 0) {
         results.push({
           id: p.id,
@@ -88,7 +102,7 @@ export function searchLocations(
     for (const d of districts) {
       if (provinceFilter && d.provinceId.toUpperCase() !== provinceFilter) continue;
       if (districtFilter && d.id.toUpperCase() !== districtFilter) continue;
-      const score = computeScore(queries, [d.name, d.nameNp, d.headquarters, d.headquartersNp]);
+      const score = computeScore(q, queries, [d.name, d.nameNp, d.headquarters, d.headquartersNp]);
       if (score > 0) {
         results.push({
           id: d.id,
@@ -110,7 +124,7 @@ export function searchLocations(
       if (municipalityFilter && m.id.toUpperCase() !== municipalityFilter) continue;
       if (options?.administrativeType && m.type !== options.administrativeType) continue;
 
-      const score = computeScore(queries, [m.name, m.nameNp, m.shortName, m.shortNameNp]);
+      const score = computeScore(q, queries, [m.name, m.nameNp, m.shortName, m.shortNameNp]);
       if (score > 0) {
         results.push({
           id: m.id,
@@ -133,7 +147,7 @@ export function searchLocations(
       if (districtFilter && l.districtId.toUpperCase() !== districtFilter) continue;
       if (municipalityFilter && l.municipalityId.toUpperCase() !== municipalityFilter) continue;
 
-      const score = computeScore(queries, [l.name, l.nameNp]);
+      const score = computeScore(q, queries, [l.name, l.nameNp]);
       if (score > 0) {
         results.push({
           id: l.id,
@@ -151,6 +165,21 @@ export function searchLocations(
     }
   }
 
-  results.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-  return applyPagination(results, options);
+  const deduped = new Map<string, SearchResultItem>();
+  for (const item of results) {
+    const key = `${item.entityType}:${item.id}`;
+    const existing = deduped.get(key);
+    if (!existing || item.score > existing.score) {
+      deduped.set(key, item);
+    }
+  }
+
+  const uniqueResults = [...deduped.values()].sort(
+    (a, b) =>
+      b.score - a.score ||
+      ENTITY_ORDER[a.entityType] - ENTITY_ORDER[b.entityType] ||
+      a.name.localeCompare(b.name) ||
+      a.id.localeCompare(b.id),
+  );
+  return applyPagination(uniqueResults, options);
 }

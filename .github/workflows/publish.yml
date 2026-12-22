@@ -25,6 +25,20 @@ jobs:
       - run: npm run lint
       - run: npm run test:run
       - run: npm run build
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Verify tag matches package.json version and is not already published
+        shell: bash
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "Tag ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
+            exit 1
+          fi
+          if npm view "nepal-locations@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "nepal-locations@${PKG_VERSION} is already published on npm"
+            exit 1
+          fi
+
+      - name: Publish via npm Trusted Publishing (OIDC)
+        run: npm publish --provenance --access public --ignore-scripts

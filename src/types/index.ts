@@ -355,6 +355,8 @@ export interface ReverseGeocodeResult {
   provinceId?: string;
   districtId?: string;
   municipalityId?: string;
+  ambiguous?: boolean;
+  matchedBy?: "exact" | "alias" | "fuzzy";
 }
 
 /**

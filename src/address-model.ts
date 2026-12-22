@@ -28,7 +28,11 @@ import type {
   Province,
   ReverseGeocodeResult,
 } from "./types/index.js";
-import { normalizeGeoText, normalizeText } from "./utils/normalize.js";
+import {
+  expandSearchQueries,
+  normalizeGeoText,
+  normalizeText,
+} from "./utils/normalize.js";
 
 /**
  * Validates and resolves a structured Nepal address against the official administrative hierarchy.
@@ -298,80 +302,153 @@ export function formatNepalAddress(
 
 /**
  * Matches a Nominatim reverse-geocode address payload to Nepal's administrative hierarchy.
+ * Prefers exact matches and verified aliases before fuzzy substring matching,
+ * detects ambiguous matches when district context is absent, and never makes network calls.
  */
 export function matchReverseGeocodeToNepal(
   address: NominatimAddress,
 ): ReverseGeocodeResult {
-  const stateRaw = address.state ?? address.province ?? address.region ?? "";
+  if (!address || typeof address !== "object") {
+    return {
+      province: "",
+      district: "",
+      municipality: "",
+      tole: "",
+      street: "",
+    };
+  }
+
+  const safeStr = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
+
+  const stateRaw =
+    safeStr(address.state) || safeStr(address.province) || safeStr(address.region);
   const cityRaw =
-    address.city ??
-    address.town ??
-    address.municipality ??
-    address.village ??
-    address.city_district ??
-    "";
+    safeStr(address.city) ||
+    safeStr(address.town) ||
+    safeStr(address.municipality) ||
+    safeStr(address.village) ||
+    safeStr(address.city_district);
   const districtRaw =
-    address.county ?? address.state_district ?? address.district ?? "";
+    safeStr(address.county) ||
+    safeStr(address.state_district) ||
+    safeStr(address.district);
   const toleRaw =
-    address.neighbourhood ??
-    address.suburb ??
-    address.quarter ??
-    address.hamlet ??
-    address.locality ??
-    "";
-  const streetParts = [address.house_number, address.road].filter(Boolean);
+    safeStr(address.neighbourhood) ||
+    safeStr(address.suburb) ||
+    safeStr(address.quarter) ||
+    safeStr(address.hamlet) ||
+    safeStr(address.locality);
+  const streetParts = [safeStr(address.house_number), safeStr(address.road)].filter(
+    Boolean,
+  );
 
   const normState = normalizeGeoText(stateRaw);
   const normDistrict = normalizeGeoText(districtRaw);
   const normCity = normalizeGeoText(cityRaw);
 
   const allProvinces = getProvinces();
+  let matchedBy: "exact" | "alias" | "fuzzy" | undefined;
+  let ambiguous = false;
 
-  // 1. Match Province
+  // 1. Match Province (exact first, then fuzzy)
   let matchedProvince = allProvinces.find((prov) => {
-    const np = normalizeGeoText(prov.name);
-    return normState && (normState.includes(np) || np.includes(normState));
+    const npEn = normalizeGeoText(prov.name);
+    const npNp = normalizeGeoText(prov.nameNp);
+    return normState && (npEn === normState || npNp === normState);
   });
+  if (matchedProvince) {
+    matchedBy = "exact";
+  } else if (normState) {
+    matchedProvince = allProvinces.find((prov) => {
+      const npEn = normalizeGeoText(prov.name);
+      return normState.includes(npEn) || npEn.includes(normState);
+    });
+    if (matchedProvince) matchedBy = "fuzzy";
+  }
 
-  // 2. Match District
+  // 2. Match District (exact / alias first, then fuzzy)
   let matchedDistrict: District | undefined;
   const searchProvinces = matchedProvince ? [matchedProvince] : allProvinces;
 
   if (normDistrict) {
+    const districtQueries = expandSearchQueries(normDistrict);
     for (const prov of searchProvinces) {
-      const found = getDistricts({ provinceId: prov.id }).find((d) => {
-        const nd = normalizeGeoText(d.name);
-        return normDistrict.includes(nd) || nd.includes(normDistrict);
+      const provDistricts = getDistricts({ provinceId: prov.id });
+      const exact = provDistricts.find((d) => {
+        const ndEn = normalizeGeoText(d.name);
+        const ndNp = normalizeGeoText(d.nameNp);
+        return districtQueries.some((q) => ndEn === q || ndNp === q);
       });
-      if (found) {
+      if (exact) {
         matchedProvince = prov;
-        matchedDistrict = found;
+        matchedDistrict = exact;
+        matchedBy = districtQueries[0] === normDistrict ? "exact" : "alias";
         break;
+      }
+    }
+
+    if (!matchedDistrict) {
+      for (const prov of searchProvinces) {
+        const fuzzy = getDistricts({ provinceId: prov.id }).find((d) => {
+          const nd = normalizeGeoText(d.name);
+          return normDistrict.includes(nd) || nd.includes(normDistrict);
+        });
+        if (fuzzy) {
+          matchedProvince = prov;
+          matchedDistrict = fuzzy;
+          matchedBy = matchedBy ?? "fuzzy";
+          break;
+        }
       }
     }
   }
 
-  // 3. Match Municipality / Rural Municipality
+  // 3. Match Municipality / Rural Municipality (exact / alias first, with ambiguity detection)
   let matchedMunicipality: Municipality | undefined;
   if (normCity) {
+    const cityQueries = expandSearchQueries(normCity);
     const candidateDistricts = matchedDistrict
       ? [matchedDistrict]
       : matchedProvince
         ? getDistricts({ provinceId: matchedProvince.id })
         : getDistricts();
 
+    const exactMatches: Municipality[] = [];
+    const fuzzyMatches: Municipality[] = [];
+
     for (const dist of candidateDistricts) {
-      const found = getMunicipalities({ districtId: dist.id }).find((m) => {
-        const nm = normalizeGeoText(m.shortName);
-        return nm.length > 0 && (normCity.includes(nm) || nm.includes(normCity));
-      });
-      if (found) {
-        matchedDistrict = dist;
-        if (!matchedProvince) {
-          matchedProvince = getProvinceById(dist.provinceId);
+      for (const m of getMunicipalities({ districtId: dist.id })) {
+        const nmEn = normalizeGeoText(m.shortName);
+        const nmNp = normalizeGeoText(m.shortNameNp);
+        if (cityQueries.some((q) => nmEn === q || nmNp === q)) {
+          exactMatches.push(m);
+        } else if (
+          nmEn.length > 0 &&
+          (normCity.includes(nmEn) || nmEn.includes(normCity))
+        ) {
+          fuzzyMatches.push(m);
         }
-        matchedMunicipality = found;
-        break;
+      }
+    }
+
+    const chosenPool = exactMatches.length > 0 ? exactMatches : fuzzyMatches;
+    if (chosenPool.length > 1 && !matchedDistrict) {
+      ambiguous = true;
+    } else if (chosenPool.length >= 1) {
+      matchedMunicipality = chosenPool[0];
+      if (matchedMunicipality) {
+        if (!matchedDistrict) {
+          matchedDistrict = getDistrictById(matchedMunicipality.districtId);
+        }
+        if (!matchedProvince && matchedDistrict) {
+          matchedProvince = getProvinceById(matchedDistrict.provinceId);
+        }
+        matchedBy =
+          exactMatches.length > 0
+            ? cityQueries[0] === normCity
+              ? "exact"
+              : "alias"
+            : matchedBy ?? "fuzzy";
       }
     }
   }
@@ -386,7 +463,7 @@ export function matchReverseGeocodeToNepal(
     ? (getLocalities({ municipalityId: matchedMunicipality.id }).find((l) => {
         const nt = normalizeGeoText(l.name);
         const nTole = normalizeGeoText(toleRaw);
-        return nTole && (nTole.includes(nt) || nt.includes(nTole));
+        return nTole && (nTole === nt || nTole.includes(nt) || nt.includes(nTole));
       })?.name ?? toleRaw)
     : toleRaw;
 
@@ -399,5 +476,7 @@ export function matchReverseGeocodeToNepal(
     provinceId: matchedProvince?.id,
     districtId: matchedDistrict?.id,
     municipalityId: matchedMunicipality?.id,
+    ...(ambiguous ? { ambiguous: true } : {}),
+    ...(matchedBy ? { matchedBy } : {}),
   };
 }

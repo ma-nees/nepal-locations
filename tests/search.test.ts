@@ -72,4 +72,17 @@ describe("searchLocations", () => {
     const metro = searchLocations("kathmandu mahanagarpalika");
     expect(metro.some((r) => r.name === "Kathmandu Metropolitan City")).toBe(true);
   });
+
+  it("normalizes NFD/NFC Unicode, deduplicates results, and handles non-string input safely", () => {
+    const nfd = "पोखरा".normalize("NFD");
+    const nfc = "पोखरा".normalize("NFC");
+    expect(searchLocations(nfd)).toEqual(searchLocations(nfc));
+
+    const results = searchLocations("kathmandu");
+    const keys = results.map((r) => `${r.entityType}:${r.id}`);
+    expect(new Set(keys).size).toBe(keys.length);
+
+    expect(searchLocations(null as unknown as string)).toEqual([]);
+    expect(searchLocations(undefined as unknown as string)).toEqual([]);
+  });
 });
