@@ -1,5 +1,6 @@
 import provincesJson from "./provinces.json";
 import type { Province } from "../types/index.js";
+import { deepFreeze } from "../utils/normalize.js";
 
-export const provinces: readonly Province[] = provincesJson as Province[];
+const provinces: readonly Province[] = deepFreeze(provincesJson as Province[]);
 export default provinces;

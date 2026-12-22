@@ -1,5 +1,6 @@
 import countryJson from "./country.json";
 import type { Country } from "../types/index.js";
+import { deepFreeze } from "../utils/normalize.js";
 
-export const country: Country = countryJson as Country;
+const country: Country = deepFreeze(countryJson as Country);
 export default country;

@@ -1,4 +1,4 @@
-import { localities } from "../data/localities.js";
+import localities from "../data/localities.js";
 import type { Locality, LocalityFilter } from "../types/index.js";
 import { applyPagination } from "../utils/normalize.js";
 

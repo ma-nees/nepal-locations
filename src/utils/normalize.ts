@@ -1,6 +1,19 @@
 import type { PaginatedResult, PaginationOptions } from "../types/index.js";
 
 /**
+ * Deeply freezes an object or array in-place to guarantee immutable data access.
+ */
+export function deepFreeze<T>(value: T): T {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const key of Object.keys(value)) {
+      deepFreeze((value as Record<string, unknown>)[key]);
+    }
+  }
+  return value;
+}
+
+/**
  * Normalizes a string for case-insensitive bilingual comparison.
  * Preserves Unicode (including Devanagari) while collapsing whitespace.
  */

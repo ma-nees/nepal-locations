@@ -347,7 +347,7 @@ export interface ReverseGeocodeResult {
  * Data validation issue reported by `validateDatasets`.
  */
 export interface ValidationIssue {
-  severity: "error" | "warning";
+  severity: "error" | "warning" | "info";
   code: string;
   entityType: "country" | "province" | "district" | "municipality" | "ward" | "locality";
   entityId?: string;
@@ -361,6 +361,7 @@ export interface ValidationReport {
   valid: boolean;
   errors: ValidationIssue[];
   warnings: ValidationIssue[];
+  infos: ValidationIssue[];
   summary: {
     provinces: number;
     districts: number;

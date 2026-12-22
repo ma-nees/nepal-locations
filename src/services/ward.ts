@@ -1,4 +1,4 @@
-import { municipalities } from "../data/municipalities.js";
+import municipalities from "../data/municipalities.js";
 import type { Municipality, Ward, WardFilter } from "../types/index.js";
 import { applyPagination } from "../utils/normalize.js";
 import { getMunicipalityById } from "./municipality.js";
@@ -78,7 +78,14 @@ export function getWard(
   municipalityId: string,
   wardNumber: number,
 ): Ward | undefined {
-  if (!Number.isInteger(wardNumber) || wardNumber < 1) return undefined;
+  if (
+    typeof municipalityId !== "string" ||
+    !municipalityId.trim() ||
+    !Number.isInteger(wardNumber) ||
+    wardNumber < 1
+  ) {
+    return undefined;
+  }
   const muni = getMunicipalityById(municipalityId);
   if (!muni || wardNumber > muni.wardCount) return undefined;
   return buildWard(muni, wardNumber);
@@ -88,6 +95,7 @@ export function getWard(
  * Looks up a ward by its standardized ID (e.g. `"NP-M2706-W01"`).
  */
 export function getWardById(id: string): Ward | undefined {
+  if (typeof id !== "string" || !id.trim()) return undefined;
   const match = /^(.+)-W(\d{2})$/i.exec(id.trim());
   if (!match) return undefined;
   const muniId = match[1];

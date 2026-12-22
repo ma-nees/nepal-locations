@@ -1,4 +1,4 @@
-import { provinces } from "../data/provinces.js";
+import provinces from "../data/provinces.js";
 import type { Province } from "../types/index.js";
 import { normalizeGeoText, normalizeText } from "../utils/normalize.js";
 

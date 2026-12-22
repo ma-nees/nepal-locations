@@ -46,4 +46,16 @@ describe("searchLocations", () => {
       expect(page[0]?.id).toBe(all[2]?.id);
     }
   });
+
+  it("handles Unicode Nepali Rural Municipality queries and large result sets", () => {
+    const rural = searchLocations("हतुवागढी गाउँपालिका");
+    expect(rural.some((r) => r.name === "Hatuwagadhi Rural Municipality")).toBe(
+      true,
+    );
+
+    const large = searchLocations("a");
+    expect(large.length).toBeGreaterThan(500);
+
+    expect(searchLocations("zzzznonexistentlocation")).toEqual([]);
+  });
 });

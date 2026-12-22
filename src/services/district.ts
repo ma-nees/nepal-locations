@@ -1,4 +1,4 @@
-import { districts } from "../data/districts.js";
+import districts from "../data/districts.js";
 import type { District, DistrictFilter } from "../types/index.js";
 import {
   applyPagination,

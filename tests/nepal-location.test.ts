@@ -227,4 +227,58 @@ describe("NepalAddress model & reverse geocoding", () => {
     expect(matched.districtId).toBeDefined();
     expect(matched.municipalityId).toBeDefined();
   });
+
+  it("throws a descriptive error from createNepalAddress on invalid input", () => {
+    expect(() =>
+      createNepalAddress({
+        provinceName: "Bagmati Province",
+        districtName: "Kathmandu",
+        municipalityName: "Kathmandu Metropolitan City",
+        wardNumber: 99,
+      }),
+    ).toThrow(/Invalid Nepal address/);
+  });
+
+  it("enforces immutable data access and handles null/undefined inputs safely", () => {
+    const country = getCountry();
+    expect(Object.isFrozen(country)).toBe(true);
+    const provinces = getProvinces();
+    expect(Object.isFrozen(provinces[0])).toBe(true);
+
+    expect(getProvinceById(undefined as unknown as string)).toBeUndefined();
+    expect(getDistrictById(null as unknown as string)).toBeUndefined();
+    expect(getMunicipalityById(undefined as unknown as string)).toBeUndefined();
+    expect(getWardById(undefined as unknown as string)).toBeUndefined();
+    expect(getWard(null as unknown as string, 1)).toBeUndefined();
+    expect(getLocalityById(null as unknown as string)).toBeUndefined();
+
+    expect(getMunicipalities({ provinceId: "NP-P4" })).toHaveLength(85);
+    expect(
+      getWards({ districtId: "NP-D27", wardNumber: 1 }).length,
+    ).toBeGreaterThan(0);
+    expect(
+      getLocalities({
+        provinceId: "NP-P5",
+        type: "town",
+        verifiedOnly: true,
+      }).some((l) => l.name === "Bhairahawa"),
+    ).toBe(true);
+
+    // Empty results and invalid inputs
+    expect(getDistricts({ provinceId: "INVALID" })).toEqual([]);
+    expect(getMunicipalities({ districtId: "INVALID" })).toEqual([]);
+    expect(getWards({ municipalityId: "INVALID" })).toEqual([]);
+    expect(getLocalities({ municipalityId: "INVALID" })).toEqual([]);
+    expect(getWard("NP-M2701", 1.5)).toBeUndefined();
+    expect(getWard("NP-M2701", 0)).toBeUndefined();
+    expect(
+      validateAddress({
+        provinceId: "NP-P3",
+        districtName: "Kathmandu",
+        municipalityName: "Kathmandu Metropolitan City",
+        wardNumber: 1,
+        coordinates: { latitude: Number.NaN, longitude: 85.3 },
+      }).valid,
+    ).toBe(false);
+  });
 });

@@ -1,5 +1,6 @@
 import localitiesJson from "./localities.json";
 import type { Locality } from "../types/index.js";
+import { deepFreeze } from "../utils/normalize.js";
 
-export const localities: readonly Locality[] = localitiesJson as Locality[];
+const localities: readonly Locality[] = deepFreeze(localitiesJson as Locality[]);
 export default localities;

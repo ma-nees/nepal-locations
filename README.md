@@ -1,15 +1,16 @@
 # nepal-locations
 
-A lightweight, offline-first, zero-dependency TypeScript/JavaScript package providing Nepal's complete administrative hierarchy and curated localities in both **English** and **Nepali (देवनागरी)**.
+An offline-first, zero-dependency TypeScript and JavaScript package providing Nepal's complete administrative hierarchy and curated localities in both **English** and **Nepali (देवनागरी)**.
 
-- **1 Country** (`NP`)
-- **7 Provinces** (with headquarters & Nepali names)
-- **77 Districts** (with headquarters & Nepali names)
-- **753 Local Levels** (6 Metropolitan Cities, 11 Sub-Metropolitan Cities, 276 Municipalities, 460 Rural Municipalities)
-- **6,743 Wards** (verified ward counts & deterministic ward records)
-- **Separate Locality Dataset** (toles, chowks, towns, villages, settlements, and landmarks with verification metadata)
-- **Zero runtime dependencies** — works offline in Node.js, browsers, edge runtimes, and React/Next.js apps
-- **Dual ESM + CommonJS + TypeScript declarations** with subpath exports for tree-shaking
+## Features
+
+- **Complete Administrative Hierarchy:** 1 Country (`NP`), 7 Provinces, 77 Districts, 753 Local Levels (6 Metropolitan Cities, 11 Sub-Metropolitan Cities, 276 Municipalities, 460 Rural Municipalities), and 6,743 Wards.
+- **Bilingual Support:** Official English and Nepali (Devanagari) names for all provinces, districts, local levels, and wards.
+- **Separate Locality Dataset:** 87 curated urban toles, chowks, towns, and landmarks kept strictly separate from official administrative divisions, with explicit `verificationStatus` and `source` metadata.
+- **Bilingual Search:** Case-insensitive search across English and Nepali names with entity-type filtering, parent scoping, and pagination.
+- **Strongly Typed Address Model:** Validate, construct, format (EN/NP), and reverse-geocode (`NominatimAddress`) structured Nepal addresses.
+- **Zero Runtime Dependencies:** Works offline without external APIs or databases.
+- **Dual Module & TypeScript Support:** Ships ESM (`.js`), CommonJS (`.cjs`), and TypeScript declarations (`.d.ts` / `.d.cts`) with tree-shakeable subpath exports.
 
 ---
 
@@ -18,6 +19,8 @@ A lightweight, offline-first, zero-dependency TypeScript/JavaScript package prov
 ```bash
 npm install nepal-locations
 ```
+
+---
 
 ## Quick Start
 
@@ -32,22 +35,22 @@ import {
   searchLocations,
 } from "nepal-locations";
 
-const country = getCountry();
-const provinces = getProvinces(); // 7 provinces
+const nepal = getCountry();
+console.log(nepal.totalProvinces, nepal.totalDistricts, nepal.totalMunicipalities); // 7 77 753
 
-const bagmatiDistricts = getDistricts({ provinceId: "NP-P3" }); // 13 districts
+const provinces = getProvinces();
+const bagmatiDistricts = getDistricts({ provinceId: "NP-P3" });
 const ktmMunicipalities = getMunicipalities({ districtName: "Kathmandu" });
-const ktmWards = getWards({ municipalityId: "NP-M2706" }); // 32 wards
-
-const toles = getLocalities({ municipalityId: "NP-M2706" });
+const ktmMetroWards = getWards({ municipalityId: "NP-M2701" });
+const ktmLocalities = getLocalities({ municipalityId: "NP-M2701" });
 const results = searchLocations("Bhairahawa");
 ```
 
 ---
 
-## Administrative Hierarchy
+## Data Hierarchy & Dataset Coverage
 
-| Level | Count | ID Format | Example |
+| Administrative Level | Count | ID Format | Example |
 | :--- | ---: | :--- | :--- |
 | Country | 1 | `NP` | Nepal / नेपाल |
 | Province | 7 | `NP-P1` – `NP-P7` | Bagmati Province / बागमती प्रदेश |
@@ -57,87 +60,123 @@ const results = searchLocations("Bhairahawa");
 
 ### Local Level Breakdown (753)
 
-- **Metropolitan City (महानगरपालिका):** 6
-- **Sub-Metropolitan City (उपमहानगरपालिका):** 11
-- **Municipality (नगरपालिका):** 276
-- **Rural Municipality (गाउँपालिका):** 460
+- **Metropolitan City (`महानगरपालिका`):** 6
+- **Sub-Metropolitan City (`उपमहानगरपालिका`):** 11
+- **Municipality (`नगरपालिका`):** 276
+- **Rural Municipality (`गाउँपालिका`):** 460
 
 ---
 
-## API Reference
+## Examples
 
-### Country & Metadata
-- `getCountry(): Country` — Returns Nepal metadata and official counts.
-- `getDatasetMetadata(): DatasetMetadata` — Returns sources, verification date, and breakdown counts.
-
-### Provinces
-- `getProvinces(): Province[]`
-- `getProvinceById(id: string): Province | undefined`
-- `getProvinceByName(name: string): Province | undefined` (English or Nepali, case-insensitive)
-
-### Districts
-- `getDistricts(filter?: { provinceId?: string; provinceName?: string; limit?: number; offset?: number }): District[]`
-- `getDistrictById(id: string): District | undefined`
-- `getDistrictByName(name: string): District | undefined` (handles spacing variants like `"Eastern Rukum"` / `"EasternRukum"`)
-
-### Municipalities (Local Levels)
-- `getMunicipalities(filter?: { districtId?: string; districtName?: string; provinceId?: string; type?: LocalGovernmentType; limit?: number; offset?: number }): Municipality[]`
-- `getMunicipalityById(id: string): Municipality | undefined`
-- `getMunicipalitiesByName(name: string, districtId?: string): Municipality[]`
-- `getMunicipalityByName(name: string, districtId?: string): Municipality | undefined`
-
-### Wards
-- `getWards(filter?: { municipalityId?: string; districtId?: string; provinceId?: string; wardNumber?: number; limit?: number; offset?: number }): Ward[]`
-- `getWard(municipalityId: string, wardNumber: number): Ward | undefined`
-- `getWardById(id: string): Ward | undefined`
-
-### Localities (Informal Areas)
-- `getLocalities(filter?: { municipalityId?: string; districtId?: string; provinceId?: string; wardNumber?: number; type?: LocalityType; verifiedOnly?: boolean; limit?: number; offset?: number }): Locality[]`
-- `getLocalityById(id: string): Locality | undefined`
-
-### Bilingual Search
-- `searchLocations(query: string, options?: SearchOptions): SearchResultItem[]`
-  - Supports English and Nepali (`"पोखरा"`, `"Bhairahawa"`, `"kathmandu"`).
-  - Filter by `types`, `administrativeType`, `provinceId`, `districtId`, `municipalityId`, `includeLocalities`, `limit`, `offset`.
-
-### Address Model & Reverse Geocoding
-- `validateAddress(input: NepalAddressInput): AddressValidationResult`
-- `createNepalAddress(input: NepalAddressInput): NepalAddress`
-- `formatNepalAddress(address: NepalAddress, options?: { locale?: "en" | "np"; includeCountry?: boolean; includePostalCode?: boolean }): string`
-- `matchReverseGeocodeToNepal(address: NominatimAddress): ReverseGeocodeResult`
-
----
-
-## Subpath Imports (Tree-Shaking)
-
-Import only the dataset you need to minimize client bundle size:
+### Province & District Examples
 
 ```ts
-import provinces from "nepal-locations/data/provinces";
-import districts from "nepal-locations/data/districts";
-import municipalities from "nepal-locations/data/municipalities";
-import localities from "nepal-locations/data/localities";
-import { validateAddress } from "nepal-locations/address";
+import {
+  getProvinces,
+  getProvinceById,
+  getProvinceByName,
+  getDistricts,
+  getDistrictById,
+  getDistrictByName,
+} from "nepal-locations";
+
+const allProvinces = getProvinces(); // 7 provinces
+const bagmati = getProvinceById("NP-P3");
+const koshi = getProvinceByName("कोशी प्रदेश");
+
+const bagmatiDistricts = getDistricts({ provinceId: "NP-P3" }); // 13 districts
+const ktm = getDistrictById("NP-D27");
+const rukumEast = getDistrictByName("EasternRukum"); // Handles spacing variations
 ```
 
----
+### Municipality & Ward Examples
 
-## Practical Examples
-
-### 1. Cascading Address Form
 ```ts
-import { getProvinces, getDistricts, getMunicipalities, getWards } from "nepal-locations";
+import {
+  getMunicipalities,
+  getMunicipalityById,
+  getMunicipalitiesByName,
+  getMunicipalityByName,
+  getWards,
+  getWard,
+  getWardById,
+} from "nepal-locations";
 
-const provinces = getProvinces();
-const districts = getDistricts({ provinceId: selectedProvinceId });
-const municipalities = getMunicipalities({ districtId: selectedDistrictId });
-const wards = getWards({ municipalityId: selectedMunicipalityId });
+// Filter by district and/or local government type
+const ruralMunis = getMunicipalities({
+  provinceId: "NP-P1",
+  type: "Rural Municipality",
+});
+
+// Handle shared municipality names across districts (e.g. "Sunkoshi")
+const sunkoshis = getMunicipalitiesByName("Sunkoshi");
+const pokhara = getMunicipalityByName("Pokhara");
+const ktmMetro = getMunicipalityById("NP-M2701");
+
+// Wards
+const allKtmWards = getWards({ municipalityId: "NP-M2701" }); // 32 wards
+const ward5 = getWard("NP-M2701", 5);
+const ward5ById = getWardById("NP-M2701-W05");
 ```
 
-### 2. E-Commerce & Delivery Address Validation
-```ts
-import { createNepalAddress, formatNepalAddress } from "nepal-locations";
+### English & Nepali Examples
 
+```ts
+import { getProvinceByName, getDistrictByName, searchLocations } from "nepal-locations";
+
+const gandaki = getProvinceByName("गण्डकी प्रदेश");
+const kathmandu = getDistrictByName("काठमाडौँ");
+
+const pokharaResults = searchLocations("पोखरा");
+const ruralResults = searchLocations("हतुवागढी गाउँपालिका");
+```
+
+### Search Examples
+
+```ts
+import { searchLocations, paginate } from "nepal-locations";
+
+// Search across provinces, districts, municipalities, and localities
+const bhairahawa = searchLocations("Bhairahawa");
+
+// Filter by entity type and administrative classification
+const metros = searchLocations("a", {
+  types: ["municipality"],
+  administrativeType: "Metropolitan City",
+  limit: 6,
+  offset: 0,
+});
+
+// Paginate any array result
+const districtPage = paginate(searchLocations("pur"), { limit: 10, offset: 0 });
+```
+
+### Address Model Examples
+
+```ts
+import {
+  validateAddress,
+  createNepalAddress,
+  formatNepalAddress,
+  matchReverseGeocodeToNepal,
+} from "nepal-locations";
+
+// 1. Validate without throwing
+const check = validateAddress({
+  provinceName: "Bagmati Province",
+  districtName: "Kathmandu",
+  municipalityName: "Kathmandu Metropolitan City",
+  wardNumber: 2,
+  locality: "Lazimpat",
+  postalCode: "44600",
+});
+
+if (!check.valid) {
+  console.error(check.errors);
+}
+
+// 2. Create a validated address (throws on invalid input)
 const address = createNepalAddress({
   provinceName: "Bagmati Province",
   districtName: "Kathmandu",
@@ -150,27 +189,120 @@ const address = createNepalAddress({
 
 console.log(formatNepalAddress(address, { includeCountry: true }));
 // "Lazimpat Road, Lazimpat, Kathmandu Metropolitan City-2, Kathmandu, Bagmati Province, 44600, Nepal"
-```
 
-### 3. Tourism & Location Search (English + Nepali)
-```ts
-import { searchLocations } from "nepal-locations";
+console.log(formatNepalAddress(address, { locale: "np", includeCountry: true }));
+// "Lazimpat Road, Lazimpat, काठमाण्डौं महानगरपालिका-वडा नं. २, काठमाडौँ, बागमती प्रदेश, 44600, नेपाल"
 
-const pokhara = searchLocations("पोखरा", { types: ["municipality"] });
-const urbanToles = searchLocations("Lakeside", { includeLocalities: true });
+// 3. Match Nominatim reverse-geocode response
+const matched = matchReverseGeocodeToNepal({
+  state: "Bagmati Province",
+  district: "Kathmandu District",
+  city: "Kathmandu",
+  suburb: "Lazimpat",
+  road: "Lazimpat Road",
+});
 ```
 
 ---
 
-## Data Sources & Limitations
+## API Reference
 
-- **Administrative Hierarchy:** Verified against the Ministry of Federal Affairs and General Administration (MoFAGA) and National Statistics Office (NSO) Nepal records (7 provinces, 77 districts, 753 local levels, 6,743 wards).
-- **Localities:** `localities.json` contains curated major urban toles, chowks, towns, and landmarks with explicit `verificationStatus` and `source` fields. It is not an exhaustive list of every rural settlement in Nepal.
+### Country & Metadata
+- `getCountry(): Country` — Returns country-level metadata and official counts for Nepal.
+- `getDatasetMetadata(): DatasetMetadata` — Returns sources, last verification date, and breakdown counts.
 
-## Versioning & Update Policy
+### Provinces
+- `getProvinces(): Province[]` — Returns all 7 provinces in official order (1–7).
+- `getProvinceById(id: string): Province | undefined`
+- `getProvinceByName(name: string): Province | undefined` — Case-insensitive English or Nepali lookup.
 
-Follows [Semantic Versioning](https://semver.org/). Administrative boundary or name changes enacted by the Government of Nepal are released in minor/patch updates after dataset validation (`npm run validate:data`).
+### Districts
+- `getDistricts(filter?: DistrictFilter): District[]` — Filter by `provinceId`, `provinceName`, `limit`, `offset`.
+- `getDistrictById(id: string): District | undefined`
+- `getDistrictByName(name: string): District | undefined`
 
-## License
+### Municipalities (Local Levels)
+- `getMunicipalities(filter?: MunicipalityFilter): Municipality[]` — Filter by `districtId`, `districtName`, `provinceId`, `type`, `limit`, `offset`.
+- `getMunicipalityById(id: string): Municipality | undefined`
+- `getMunicipalitiesByName(name: string, districtId?: string): Municipality[]`
+- `getMunicipalityByName(name: string, districtId?: string): Municipality | undefined`
 
-[MIT](./LICENSE)
+### Wards
+- `getWards(filter?: WardFilter): Ward[]` — Filter by `municipalityId`, `districtId`, `provinceId`, `wardNumber`, `limit`, `offset`.
+- `getWard(municipalityId: string, wardNumber: number): Ward | undefined`
+- `getWardById(id: string): Ward | undefined`
+
+### Localities
+- `getLocalities(filter?: LocalityFilter): Locality[]` — Filter by `municipalityId`, `districtId`, `provinceId`, `wardNumber`, `type`, `verifiedOnly`, `limit`, `offset`.
+- `getLocalityById(id: string): Locality | undefined`
+
+### Search, Address & Validation
+- `searchLocations(query: string, options?: SearchOptions): SearchResultItem[]`
+- `validateAddress(input: NepalAddressInput): AddressValidationResult`
+- `createNepalAddress(input: NepalAddressInput): NepalAddress`
+- `formatNepalAddress(address: NepalAddress, options?: { locale?: "en" | "np"; includeCountry?: boolean; includePostalCode?: boolean }): string`
+- `matchReverseGeocodeToNepal(address: NominatimAddress): ReverseGeocodeResult`
+- `paginate<T>(items: readonly T[], options?: PaginationOptions): PaginatedResult<T>`
+- `validateDatasets(bundle?: DatasetBundle): ValidationReport`
+
+---
+
+## ESM, CommonJS & Subpath Exports
+
+`nepal-locations` supports both ESM and CommonJS, plus subpath exports for tree-shaking individual datasets:
+
+```ts
+// ESM
+import { getProvinces } from "nepal-locations";
+import { validateAddress } from "nepal-locations/address";
+import country from "nepal-locations/data/country";
+import provinces from "nepal-locations/data/provinces";
+import districts from "nepal-locations/data/districts";
+import municipalities from "nepal-locations/data/municipalities";
+import localities from "nepal-locations/data/localities";
+```
+
+```js
+// CommonJS
+const { getProvinces } = require("nepal-locations");
+const { validateAddress } = require("nepal-locations/address");
+const provinces = require("nepal-locations/data/provinces");
+const districts = require("nepal-locations/data/districts");
+```
+
+---
+
+## TypeScript & Runtime Support
+
+- **TypeScript:** Built with strict TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`). Ships `.d.ts` (ESM) and `.d.cts` (CJS) declarations, verified under `moduleResolution: "NodeNext"`.
+- **Node.js:** Package `engines.node` targets `>=18.0.0`. Directly tested on Node.js `v22.13.1` in both ESM and CommonJS.
+- **Browser / Edge Compatibility:** The compiled bundle targets `ES2022` and uses only standard JavaScript data structures with zero Node.js built-ins or runtime dependencies (browser runtimes are not directly executed in the test suite).
+
+---
+
+## Error Handling
+
+- Lookup functions (`getProvinceById`, `getDistrictById`, `getMunicipalityById`, `getWard`, `getWardById`, `getLocalityById`) return `undefined` for invalid, empty, or nullish IDs without throwing.
+- Filter and search functions (`getDistricts`, `getMunicipalities`, `getWards`, `getLocalities`, `searchLocations`) return `[]` when no records match or when given an empty query.
+- `validateAddress(input)` returns `{ valid: false, errors: AddressValidationIssue[] }` with structured field codes (such as `DISTRICT_PROVINCE_MISMATCH`, `INVALID_WARD_NUMBER`, `INVALID_POSTAL_CODE`, `INVALID_COORDINATES`).
+- `createNepalAddress(input)` throws an `Error` with a descriptive field-by-field message if validation fails.
+
+---
+
+## Data Sources, Accuracy & Limitations
+
+- **Authoritative Sources:**
+  - Ministry of Federal Affairs and General Administration (MoFAGA), Government of Nepal (`https://sthaniya.gov.np`)
+  - National Statistics Office (NSO / CBS Nepal)
+- **Last Verified:** `2026-12-22` (see [metadata.json](./src/data/metadata.json)).
+- **Limitations:**
+  - `localities.json` currently contains `87` curated major urban toles, chowks, towns, and landmarks (not an exhaustive directory of all rural settlements in Nepal). `86` of those `87` localities currently have English names only (`Bhairahawa` includes `nameNp: "भैरहवा"`).
+  - Postal codes and coordinates are only populated where verified.
+
+---
+
+## Contributing, Changelog & License
+
+- **Contributing:** See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+- **Changelog:** See [CHANGELOG.md](./CHANGELOG.md).
+- **License:** [MIT](./LICENSE) © 2026 Manish Sahani.

@@ -1,4 +1,4 @@
-import { municipalities } from "../data/municipalities.js";
+import municipalities from "../data/municipalities.js";
 import type { Municipality, MunicipalityFilter } from "../types/index.js";
 import {
   applyPagination,

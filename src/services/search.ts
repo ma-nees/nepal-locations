@@ -1,7 +1,7 @@
-import { districts } from "../data/districts.js";
-import { localities } from "../data/localities.js";
-import { municipalities } from "../data/municipalities.js";
-import { provinces } from "../data/provinces.js";
+import districts from "../data/districts.js";
+import localities from "../data/localities.js";
+import municipalities from "../data/municipalities.js";
+import provinces from "../data/provinces.js";
 import type {
   LocationEntityType,
   SearchOptions,

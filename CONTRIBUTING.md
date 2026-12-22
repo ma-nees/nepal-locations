@@ -21,3 +21,5 @@ Thank you for helping improve `nepal-locations`! Accuracy and data integrity are
 2. Make your changes and add/update tests in `tests/`.
 3. Document data sources in your PR description.
 4. Ensure all CI checks pass.
+
+See [MAINTENANCE.md](./MAINTENANCE.md) for our long-term data verification, versioning, and release policy.

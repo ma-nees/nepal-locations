@@ -1,5 +1,5 @@
-import { country } from "../data/country.js";
-import { metadata } from "../data/metadata.js";
+import country from "../data/country.js";
+import metadata from "../data/metadata.js";
 import type { Country, DatasetMetadata } from "../types/index.js";
 
 /**

@@ -1,5 +1,6 @@
 import districtsJson from "./districts.json";
 import type { District } from "../types/index.js";
+import { deepFreeze } from "../utils/normalize.js";
 
-export const districts: readonly District[] = districtsJson as District[];
+const districts: readonly District[] = deepFreeze(districtsJson as District[]);
 export default districts;
