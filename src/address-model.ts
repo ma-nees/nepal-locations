@@ -401,12 +401,10 @@ export function formatNepalAddress(
 /**
  * Detailed offline reverse-geocode matcher against Nepal's administrative hierarchy.
  *
- * Confidence model (heuristic match-quality score, NOT a statistical probability):
- * - 1.0: Exact normalized match
- * - 0.85: Verified alias match
- * - 0.6: Unambiguous fuzzy match
- * - 0.3: Ambiguous match detected (multiple candidates; none arbitrarily selected)
- * - 0.0: Unmatched
+ * Heuristic confidence formula (NOT a statistical probability):
+ * - Per-level score: 1.0 exact, 0.85 verified alias, 0.6 unambiguous fuzzy, 0.3 ambiguous, 0.0 unmatched.
+ * - Aggregate confidence: 0.3 if any level (province, district, municipality, locality) is ambiguous;
+ *   otherwise `Math.min(...)` across all matched levels, or 0.0 if no level matched.
  */
 export function matchReverseGeocodeDetailed(
   address: NominatimAddress,
@@ -422,7 +420,12 @@ export function matchReverseGeocodeDetailed(
     return {
       matched: {},
       unmatched: {},
-      ambiguous: { province: false, district: false, municipality: false },
+      ambiguous: {
+        province: false,
+        district: false,
+        municipality: false,
+        locality: false,
+      },
       levels: {
         province: { ...emptyLevel },
         district: { ...emptyLevel },
@@ -658,8 +661,9 @@ export function matchReverseGeocodeDetailed(
     }
   }
 
-  // 4. Locality matching within matched municipality (independent level state)
+  // 4. Locality matching within matched municipality (candidate-based, exact > alias > fuzzy)
   let matchedLocality: Locality | undefined;
+  let ambiguousLocality = false;
   let localityMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
   if (matchedMunicipality && toleRaw) {
     const nTole = normalizeGeoText(toleRaw);
@@ -667,33 +671,55 @@ export function matchReverseGeocodeDetailed(
     const munLocalities = getLocalities({
       municipalityId: matchedMunicipality.id,
     });
-    const exactLoc = munLocalities.find(
-      (l) => normalizeGeoText(l.name) === nTole,
-    );
-    if (exactLoc) {
-      matchedLocality = exactLoc;
-      localityMethod = "exact";
-    } else {
-      const aliasLoc = munLocalities.find((l) => {
-        const nt = normalizeGeoText(l.name);
-        return toleQueries.some((q) => nt === q);
-      });
-      if (aliasLoc) {
-        matchedLocality = aliasLoc;
-        localityMethod = "alias";
-      } else {
-        const fuzzyLoc = munLocalities.find((l) => {
-          const nt = normalizeGeoText(l.name);
-          return (
-            nTole.length >= 4 &&
-            nt.length >= 4 &&
-            (nTole.includes(nt) || nt.includes(nTole))
-          );
+
+    const exactLocs: Locality[] = [];
+    const aliasLocs: Locality[] = [];
+    const fuzzyLocs: Locality[] = [];
+
+    for (const l of munLocalities) {
+      const ntEn = normalizeGeoText(l.name);
+      const ntNp = l.nameNp ? normalizeGeoText(l.nameNp) : "";
+      if ((nTole && ntEn === nTole) || (ntNp && ntNp === nTole)) {
+        exactLocs.push(l);
+      } else if (
+        toleQueries.some(
+          (q) => ntEn === q || (ntNp.length > 0 && ntNp === q),
+        )
+      ) {
+        aliasLocs.push(l);
+      } else if (
+        nTole.length >= 4 &&
+        ntEn.length >= 4 &&
+        (nTole.includes(ntEn) || ntEn.includes(nTole))
+      ) {
+        fuzzyLocs.push(l);
+      }
+    }
+
+    const chosenLocs =
+      exactLocs.length > 0
+        ? exactLocs
+        : aliasLocs.length > 0
+          ? aliasLocs
+          : fuzzyLocs;
+
+    if (chosenLocs.length === 1) {
+      matchedLocality = chosenLocs[0];
+      localityMethod =
+        exactLocs.length === 1
+          ? "exact"
+          : aliasLocs.length === 1
+            ? "alias"
+            : "fuzzy";
+    } else if (chosenLocs.length > 1) {
+      ambiguousLocality = true;
+      for (const l of chosenLocs) {
+        candidates.push({
+          entityType: "locality",
+          id: l.id,
+          name: l.name,
+          ...(l.nameNp ? { nameNp: l.nameNp } : {}),
         });
-        if (fuzzyLoc) {
-          matchedLocality = fuzzyLoc;
-          localityMethod = "fuzzy";
-        }
       }
     }
   }
@@ -727,7 +753,11 @@ export function matchReverseGeocodeDetailed(
       ambiguousMunicipality,
       municipalityMethod,
     ),
-    locality: scoreLevel(Boolean(matchedLocality), false, localityMethod),
+    locality: scoreLevel(
+      Boolean(matchedLocality),
+      ambiguousLocality,
+      localityMethod,
+    ),
   };
 
   const activeMethods = [
@@ -743,12 +773,16 @@ export function matchReverseGeocodeDetailed(
   else if (activeMethods.includes("exact")) matchMethod = "exact";
 
   const anyAmbiguous =
-    ambiguousProvince || ambiguousDistrict || ambiguousMunicipality;
+    ambiguousProvince ||
+    ambiguousDistrict ||
+    ambiguousMunicipality ||
+    ambiguousLocality;
 
   const activeScores = [
     levels.province,
     levels.district,
     levels.municipality,
+    levels.locality,
   ]
     .filter((l) => l.matched || l.ambiguous)
     .map((l) => l.confidence);
@@ -798,6 +832,7 @@ export function matchReverseGeocodeDetailed(
       province: ambiguousProvince,
       district: ambiguousDistrict,
       municipality: ambiguousMunicipality,
+      locality: ambiguousLocality,
     },
     levels,
     candidates,

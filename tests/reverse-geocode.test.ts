@@ -127,4 +127,57 @@ describe("matchReverseGeocodeToNepal", () => {
     expect(mixed.matchMethod).toBe("fuzzy");
     expect(mixed.confidence).toBe(0.6);
   });
+
+  it("handles exact, alias, fuzzy, unmatched, and ambiguous locality matching with confidence", () => {
+    // Alias locality match ("Boudha" -> "Bouddha")
+    const aliasLoc = matchReverseGeocodeDetailed({
+      state: "Bagmati Province",
+      district: "Kathmandu",
+      city: "Kathmandu",
+      suburb: "Boudha",
+    });
+    expect(aliasLoc.matched.locality?.name).toBe("Bouddha");
+    expect(aliasLoc.levels.locality.method).toBe("alias");
+    expect(aliasLoc.levels.locality.confidence).toBe(0.85);
+    expect(aliasLoc.confidence).toBe(0.85);
+
+    // Fuzzy locality match ("Lazimpat Area" -> "Lazimpat")
+    const fuzzyLoc = matchReverseGeocodeDetailed({
+      state: "Bagmati Province",
+      district: "Kathmandu",
+      city: "Kathmandu",
+      suburb: "Lazimpat Area",
+    });
+    expect(fuzzyLoc.matched.locality?.name).toBe("Lazimpat");
+    expect(fuzzyLoc.levels.locality.method).toBe("fuzzy");
+    expect(fuzzyLoc.confidence).toBe(0.6);
+
+    // Ambiguous locality collision ("Chowk" in Pokhara matches Prithvi Chowk & Srijana Chowk)
+    const ambigLoc = matchReverseGeocodeDetailed({
+      state: "Gandaki Province",
+      district: "Kaski",
+      city: "Pokhara",
+      suburb: "Chowk",
+    });
+    expect(ambigLoc.ambiguous.locality).toBe(true);
+    expect(ambigLoc.levels.locality.ambiguous).toBe(true);
+    expect(ambigLoc.matched.locality).toBeUndefined();
+    expect(
+      ambigLoc.candidates.filter((c) => c.entityType === "locality").length,
+    ).toBeGreaterThan(1);
+    expect(ambigLoc.confidence).toBe(0.3);
+    expect(ambigLoc.legacy.ambiguous).toBe(true);
+
+    // Unmatched locality preserves original string without inflating confidence
+    const unmatchedLoc = matchReverseGeocodeDetailed({
+      state: "Bagmati Province",
+      district: "Kathmandu",
+      city: "Kathmandu",
+      suburb: "Unknown Tole",
+    });
+    expect(unmatchedLoc.matched.locality).toBeUndefined();
+    expect(unmatchedLoc.levels.locality.matched).toBe(false);
+    expect(unmatchedLoc.unmatched.tole).toBe("Unknown Tole");
+    expect(unmatchedLoc.confidence).toBe(1.0);
+  });
 });

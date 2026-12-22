@@ -369,10 +369,10 @@ export interface ReverseGeocodeResult {
 }
 
 export interface ReverseGeocodeCandidate {
-  entityType: "province" | "district" | "municipality";
+  entityType: "province" | "district" | "municipality" | "locality";
   id: string;
   name: string;
-  nameNp: string;
+  nameNp?: string;
 }
 
 export interface ReverseGeocodeLevelMatch {
@@ -406,6 +406,7 @@ export interface DetailedReverseGeocodeResult {
     province: boolean;
     district: boolean;
     municipality: boolean;
+    locality: boolean;
   };
   levels: {
     province: ReverseGeocodeLevelMatch;
