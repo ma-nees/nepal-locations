@@ -1,0 +1,69 @@
+import type { PaginatedResult, PaginationOptions } from "../types/index.js";
+
+/**
+ * Normalizes a string for case-insensitive bilingual comparison.
+ * Preserves Unicode (including Devanagari) while collapsing whitespace.
+ */
+export function normalizeText(value?: string): string {
+  return (value ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/**
+ * Normalizes alphanumeric keys (e.g. "Eastern Rukum" -> "easternrukum").
+ */
+export function normalizeKey(value?: string): string {
+  return (value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Strips common English and Nepali administrative suffixes for fuzzy matching.
+ */
+export function normalizeGeoText(value?: string): string {
+  return (value ?? "")
+    .toLowerCase()
+    .replace(
+      /\b(province|sub-metropolitan city|metropolitan city|rural municipality|municipality|district)\b/g,
+      "",
+    )
+    .replace(
+      /(उपमहानगरपालिका|महानगरपालिका|गाउँपालिका|नगरपालिका|प्रदेश|जिल्ला)/gu,
+      "",
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Applies optional `offset` and `limit` slicing to an array.
+ */
+export function applyPagination<T>(
+  items: readonly T[],
+  options?: PaginationOptions,
+): T[] {
+  const offset = Math.max(0, options?.offset ?? 0);
+  if (options?.limit === undefined) {
+    return offset === 0 ? [...items] : items.slice(offset);
+  }
+  const limit = Math.max(0, options.limit);
+  return items.slice(offset, offset + limit);
+}
+
+/**
+ * Wraps an array with pagination metadata.
+ */
+export function paginate<T>(
+  items: readonly T[],
+  options?: PaginationOptions,
+): PaginatedResult<T> {
+  const offset = Math.max(0, options?.offset ?? 0);
+  const limit =
+    options?.limit !== undefined ? Math.max(0, options.limit) : items.length;
+  const sliced = items.slice(offset, offset + limit);
+  return {
+    items: sliced,
+    total: items.length,
+    limit,
+    offset,
+    hasMore: offset + sliced.length < items.length,
+  };
+}

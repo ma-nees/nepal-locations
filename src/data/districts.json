@@ -1,0 +1,618 @@
+[
+  {
+    "id": "NP-D01",
+    "name": "Bhojpur",
+    "nameNp": "भोजपुर",
+    "headquarters": "Bhojpur",
+    "headquartersNp": "भोजपुर",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D02",
+    "name": "Dhankuta",
+    "nameNp": "धनकुटा",
+    "headquarters": "Dhankuta",
+    "headquartersNp": "धनकुटा",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D03",
+    "name": "Ilam",
+    "nameNp": "इलाम",
+    "headquarters": "Ilam",
+    "headquartersNp": "ईलाम",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D04",
+    "name": "Jhapa",
+    "nameNp": "झापा",
+    "headquarters": "Bhadrapur",
+    "headquartersNp": "झापा",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D05",
+    "name": "Khotang",
+    "nameNp": "खोटाँग",
+    "headquarters": "Diktel",
+    "headquartersNp": "खोटांग",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D06",
+    "name": "Morang",
+    "nameNp": "मोरंग",
+    "headquarters": "Biratnagar",
+    "headquartersNp": "मोरंग",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D07",
+    "name": "Okhaldhunga",
+    "nameNp": "ओखलढुंगा",
+    "headquarters": "Siddhicharan",
+    "headquartersNp": "सिद्धिचरण",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D08",
+    "name": "Pachthar",
+    "nameNp": "पांचथर",
+    "headquarters": "Phidim",
+    "headquartersNp": "फिदिम",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D09",
+    "name": "Sankhuwasabha",
+    "nameNp": "संखुवासभा",
+    "headquarters": "Khandbari",
+    "headquartersNp": "खाँदबारी",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D10",
+    "name": "Solukhumbu",
+    "nameNp": "सोलुखुम्बू",
+    "headquarters": "Salleri",
+    "headquartersNp": "सल्लेरी",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D11",
+    "name": "Sunsari",
+    "nameNp": "सुनसरी",
+    "headquarters": "Inaruwa",
+    "headquartersNp": "इनरुवा",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D12",
+    "name": "Taplejung",
+    "nameNp": "ताप्लेजुंग",
+    "headquarters": "Taplejung",
+    "headquartersNp": "ताप्लेजुंग",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D13",
+    "name": "Terhathum",
+    "nameNp": "तेह्रथुम",
+    "headquarters": "Myanglung",
+    "headquartersNp": "म्यांगलुङ्ग",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D14",
+    "name": "Udayapur",
+    "nameNp": "उदयपुर",
+    "headquarters": "Gaighat",
+    "headquartersNp": "गाईघाट",
+    "provinceId": "NP-P1"
+  },
+  {
+    "id": "NP-D15",
+    "name": "Parsa",
+    "nameNp": "पर्सा",
+    "headquarters": "Birgunj",
+    "headquartersNp": "विरगंज",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D16",
+    "name": "Bara",
+    "nameNp": "बारा",
+    "headquarters": "Kalaiya",
+    "headquartersNp": "कलैया",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D17",
+    "name": "Rautahat",
+    "nameNp": "रौतहट",
+    "headquarters": "Gaur",
+    "headquartersNp": "गौर",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D18",
+    "name": "Sarlahi",
+    "nameNp": "सर्लाही",
+    "headquarters": "Malangawa",
+    "headquartersNp": "मलंगवा",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D19",
+    "name": "Siraha",
+    "nameNp": "सिराहा",
+    "headquarters": "Siraha",
+    "headquartersNp": "सिरहा",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D20",
+    "name": "Dhanusha",
+    "nameNp": "धनुषा",
+    "headquarters": "Janakpur",
+    "headquartersNp": "जनकपुर",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D21",
+    "name": "Saptari",
+    "nameNp": "सप्तरी",
+    "headquarters": "Rajbiraj",
+    "headquartersNp": "राजविराज",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D22",
+    "name": "Mahottari",
+    "nameNp": "महोत्तरी",
+    "headquarters": "Jaleshwar",
+    "headquartersNp": "जलेश्वर",
+    "provinceId": "NP-P2"
+  },
+  {
+    "id": "NP-D23",
+    "name": "Bhaktapur",
+    "nameNp": "भक्तपुर",
+    "headquarters": "Bhaktapur",
+    "headquartersNp": "भक्तपुर",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D24",
+    "name": "Chitwan",
+    "nameNp": "चितवन",
+    "headquarters": "Bharatpur",
+    "headquartersNp": "भरतपुर",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D25",
+    "name": "Dhading",
+    "nameNp": "धादिंङ्ग",
+    "headquarters": "Nilkantha",
+    "headquartersNp": "निलकण्ठ",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D26",
+    "name": "Dolakha",
+    "nameNp": "दोलखा",
+    "headquarters": "Bhimeshwar",
+    "headquartersNp": "भिमेश्वर",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D27",
+    "name": "Kathmandu",
+    "nameNp": "काठमाडौँ",
+    "headquarters": "Kathmandu",
+    "headquartersNp": "काठमाडौँ",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D28",
+    "name": "Kavrepalanchok",
+    "nameNp": "काभ्रेपलान्चोक",
+    "headquarters": "Dhulikhel",
+    "headquartersNp": "धुलिखेल",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D29",
+    "name": "Lalitpur",
+    "nameNp": "ललितपुर",
+    "headquarters": "Lalitpur",
+    "headquartersNp": "ललितपुर",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D30",
+    "name": "Makwanpur",
+    "nameNp": "मकवानपुर",
+    "headquarters": "Hetauda",
+    "headquartersNp": "हेटौडा",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D31",
+    "name": "Nuwakot",
+    "nameNp": "नुवाकोट",
+    "headquarters": "Bidur",
+    "headquartersNp": "बिदुर",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D32",
+    "name": "Ramechap",
+    "nameNp": "रामेछाप",
+    "headquarters": "Manthali",
+    "headquartersNp": "मन्थली",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D33",
+    "name": "Rasuwa",
+    "nameNp": "रसुवा",
+    "headquarters": "Dhunche",
+    "headquartersNp": "धुन्चे",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D34",
+    "name": "Sindhuli",
+    "nameNp": "सिन्धुली",
+    "headquarters": "Kamalamai",
+    "headquartersNp": "कमलामाई",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D35",
+    "name": "Sindhupalchok",
+    "nameNp": "सिन्धुपाल्चोक",
+    "headquarters": "Chautara",
+    "headquartersNp": "चौतारा",
+    "provinceId": "NP-P3"
+  },
+  {
+    "id": "NP-D36",
+    "name": "Baglung",
+    "nameNp": "बागलुङ",
+    "headquarters": "Baglung",
+    "headquartersNp": "बाग्लुंग",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D37",
+    "name": "Gorkha",
+    "nameNp": "गोरखा",
+    "headquarters": "Gorkha",
+    "headquartersNp": "गोर्खा",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D38",
+    "name": "Kaski",
+    "nameNp": "कास्की",
+    "headquarters": "Pokhara",
+    "headquartersNp": "पोखरा",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D39",
+    "name": "Lamjung",
+    "nameNp": "लमजुङ",
+    "headquarters": "Besisahar",
+    "headquartersNp": "बेशीसहर",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D40",
+    "name": "Manang",
+    "nameNp": "मनाङ",
+    "headquarters": "Chame",
+    "headquartersNp": "चामे",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D41",
+    "name": "Mustang",
+    "nameNp": "मुस्ताङ",
+    "headquarters": "Jomsom",
+    "headquartersNp": "जोमसोम",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D42",
+    "name": "Myagdi",
+    "nameNp": "म्याग्दी",
+    "headquarters": "Beni",
+    "headquartersNp": "बेनी",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D43",
+    "name": "Nawalpur",
+    "nameNp": "नवलपुर",
+    "headquarters": "Kawasoti",
+    "headquartersNp": "कावासोती",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D44",
+    "name": "Parwat",
+    "nameNp": "पर्वत",
+    "headquarters": "Kusma",
+    "headquartersNp": "कुस्मा",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D45",
+    "name": "Syangja",
+    "nameNp": "स्याङग्जा",
+    "headquarters": "Putalibazar",
+    "headquartersNp": "पुतलीबजार",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D46",
+    "name": "Tanahun",
+    "nameNp": "तनहुँ",
+    "headquarters": "Damauli",
+    "headquartersNp": "दमौली",
+    "provinceId": "NP-P4"
+  },
+  {
+    "id": "NP-D47",
+    "name": "Kapilvastu",
+    "nameNp": "कपिलवस्तु",
+    "headquarters": "Taulihawa",
+    "headquartersNp": "तौलिहवा",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D48",
+    "name": "Parasi",
+    "nameNp": "परासी",
+    "headquarters": "Ramgram",
+    "headquartersNp": "रामग्राम",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D49",
+    "name": "Rupandehi",
+    "nameNp": "रुपन्देही",
+    "headquarters": "Siddharthanagar",
+    "headquartersNp": "सिद्धार्थनगर",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D50",
+    "name": "Arghakhanchi",
+    "nameNp": "अर्घाखाँची",
+    "headquarters": "Sandhikharka",
+    "headquartersNp": "सन्धिखर्क",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D51",
+    "name": "Gulmi",
+    "nameNp": "गुल्मी",
+    "headquarters": "Tamghas",
+    "headquartersNp": "तम्घास",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D52",
+    "name": "Palpa",
+    "nameNp": "पाल्पा",
+    "headquarters": "Tansen",
+    "headquartersNp": "तानसेन",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D53",
+    "name": "Dang",
+    "nameNp": "दाङ",
+    "headquarters": "Ghorahi",
+    "headquartersNp": "घोराही",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D54",
+    "name": "Pyuthan",
+    "nameNp": "प्युठान",
+    "headquarters": "Pyuthan",
+    "headquartersNp": "प्युठान",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D55",
+    "name": "Rolpa",
+    "nameNp": "रोल्पा",
+    "headquarters": "Liwang",
+    "headquartersNp": "लिवाङ्ग",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D56",
+    "name": "Eastern Rukum",
+    "nameNp": "पूर्वी रूकुम",
+    "headquarters": "Rukumkot",
+    "headquartersNp": "रुकुमकोट",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D57",
+    "name": "Banke",
+    "nameNp": "बाँके",
+    "headquarters": "Nepalganj",
+    "headquartersNp": "नेपालगंज",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D58",
+    "name": "Bardiya",
+    "nameNp": "बर्दिया",
+    "headquarters": "Gulariya",
+    "headquartersNp": "गुलरिया",
+    "provinceId": "NP-P5"
+  },
+  {
+    "id": "NP-D59",
+    "name": "Western Rukum",
+    "nameNp": "रुकुम पश्चिम",
+    "headquarters": "Musikot",
+    "headquartersNp": "मुसिकोट",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D60",
+    "name": "Salyan",
+    "nameNp": "सल्यान",
+    "headquarters": "Salyan",
+    "headquartersNp": "सल्यान",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D61",
+    "name": "Dolpa",
+    "nameNp": "डोल्पा",
+    "headquarters": "Dunai",
+    "headquartersNp": "दुनै",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D62",
+    "name": "Humla",
+    "nameNp": "हुम्ला",
+    "headquarters": "Simikot",
+    "headquartersNp": "सिमिकोट",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D63",
+    "name": "Jumla",
+    "nameNp": "जुम्ला",
+    "headquarters": "Chandannath",
+    "headquartersNp": "चन्दननाथ",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D64",
+    "name": "Kalikot",
+    "nameNp": "कालिकोट",
+    "headquarters": "Manma",
+    "headquartersNp": "मान्म",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D65",
+    "name": "Mugu",
+    "nameNp": "मुगु",
+    "headquarters": "Gamgadhi",
+    "headquartersNp": "गमगढी",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D66",
+    "name": "Surkhet",
+    "nameNp": "सुर्खेत",
+    "headquarters": "Birendranagar",
+    "headquartersNp": "बिरेन्द्रनगर",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D67",
+    "name": "Dailekh",
+    "nameNp": "दैलेख",
+    "headquarters": "Dailekh",
+    "headquartersNp": "दैलेख",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D68",
+    "name": "Jajarkot",
+    "nameNp": "जाजरकोट",
+    "headquarters": "Khalanga",
+    "headquartersNp": "खलंगा",
+    "provinceId": "NP-P6"
+  },
+  {
+    "id": "NP-D69",
+    "name": "Darchula",
+    "nameNp": "दार्चुला",
+    "headquarters": "Darchula",
+    "headquartersNp": "दार्चुला",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D70",
+    "name": "Bajhang",
+    "nameNp": "बझाङ",
+    "headquarters": "Jayaprithvi",
+    "headquartersNp": "जयप्रिथिवी",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D71",
+    "name": "Bajura",
+    "nameNp": "बाजुरा",
+    "headquarters": "Badimalika",
+    "headquartersNp": "बडिमालिका",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D72",
+    "name": "Baitadi",
+    "nameNp": "बैतडी",
+    "headquarters": "Dasharathchand",
+    "headquartersNp": "दशरथचन्द",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D73",
+    "name": "Doti",
+    "nameNp": "डोटी",
+    "headquarters": "Dipayal Silgadhi",
+    "headquartersNp": "दिपायल सिलगढी",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D74",
+    "name": "Acham",
+    "nameNp": "अछाम",
+    "headquarters": "Mangalsen",
+    "headquartersNp": "मंगलसेन",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D75",
+    "name": "Dadeldhura",
+    "nameNp": "डडेलधुरा",
+    "headquarters": "Amargadhi",
+    "headquartersNp": "अमरगढी",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D76",
+    "name": "Kanchanpur",
+    "nameNp": "कञ्चनपुर",
+    "headquarters": "Bheemdatta",
+    "headquartersNp": "भीमदत्त",
+    "provinceId": "NP-P7"
+  },
+  {
+    "id": "NP-D77",
+    "name": "Kailali",
+    "nameNp": "कैलाली",
+    "headquarters": "Dhangadhi",
+    "headquartersNp": "धनगढी",
+    "provinceId": "NP-P7"
+  }
+]

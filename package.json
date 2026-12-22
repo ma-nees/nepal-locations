@@ -1,0 +1,90 @@
+{
+  "name": "nepal-locations",
+  "version": "1.0.0",
+  "description": "Offline-first, zero-dependency TypeScript/JavaScript package for Nepal's complete administrative hierarchy (provinces, districts, local levels, wards) and localities in English and Nepali.",
+  "keywords": [
+    "nepal",
+    "nepal-locations",
+    "nepal-address",
+    "provinces",
+    "districts",
+    "municipalities",
+    "gaunpalika",
+    "wards",
+    "geography",
+    "offline"
+  ],
+  "license": "MIT",
+  "author": "Birendra Sahani",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./address": {
+      "types": "./dist/address-model.d.ts",
+      "import": "./dist/address-model.js",
+      "require": "./dist/address-model.cjs"
+    },
+    "./data/country": {
+      "types": "./dist/data/country.d.ts",
+      "import": "./dist/data/country.js",
+      "require": "./dist/data/country.cjs"
+    },
+    "./data/provinces": {
+      "types": "./dist/data/provinces.d.ts",
+      "import": "./dist/data/provinces.js",
+      "require": "./dist/data/provinces.cjs"
+    },
+    "./data/districts": {
+      "types": "./dist/data/districts.d.ts",
+      "import": "./dist/data/districts.js",
+      "require": "./dist/data/districts.cjs"
+    },
+    "./data/municipalities": {
+      "types": "./dist/data/municipalities.d.ts",
+      "import": "./dist/data/municipalities.js",
+      "require": "./dist/data/municipalities.cjs"
+    },
+    "./data/localities": {
+      "types": "./dist/data/localities.d.ts",
+      "import": "./dist/data/localities.js",
+      "require": "./dist/data/localities.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "prepublishOnly": "npm run validate:data && npm run typecheck && npm run test:run && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@types/node": "^22.10.5",
+    "eslint": "^9.18.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^3.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

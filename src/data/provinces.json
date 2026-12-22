@@ -1,0 +1,72 @@
+[
+  {
+    "id": "NP-P1",
+    "provinceNumber": 1,
+    "name": "Koshi Province",
+    "nameNp": "कोशी प्रदेश",
+    "headquarters": "Biratnagar",
+    "headquartersNp": "विराटनगर",
+    "countryId": "NP",
+    "areaSqKm": 25906
+  },
+  {
+    "id": "NP-P2",
+    "provinceNumber": 2,
+    "name": "Madhesh Province",
+    "nameNp": "मधेश प्रदेश",
+    "headquarters": "Janakpur",
+    "headquartersNp": "जनकपुर",
+    "countryId": "NP",
+    "areaSqKm": 9661
+  },
+  {
+    "id": "NP-P3",
+    "provinceNumber": 3,
+    "name": "Bagmati Province",
+    "nameNp": "बागमती प्रदेश",
+    "headquarters": "Hetauda",
+    "headquartersNp": "हेटौंडा",
+    "countryId": "NP",
+    "areaSqKm": 20300
+  },
+  {
+    "id": "NP-P4",
+    "provinceNumber": 4,
+    "name": "Gandaki Province",
+    "nameNp": "गण्डकी प्रदेश",
+    "headquarters": "Pokhara",
+    "headquartersNp": "पोखरा",
+    "countryId": "NP",
+    "areaSqKm": 21856
+  },
+  {
+    "id": "NP-P5",
+    "provinceNumber": 5,
+    "name": "Lumbini Province",
+    "nameNp": "लुम्बिनी प्रदेश",
+    "headquarters": "Deukhuri",
+    "headquartersNp": "देउखुरी",
+    "countryId": "NP",
+    "areaSqKm": 19707
+  },
+  {
+    "id": "NP-P6",
+    "provinceNumber": 6,
+    "name": "Karnali Province",
+    "nameNp": "कर्णाली प्रदेश",
+    "headquarters": "Birendranagar",
+    "headquartersNp": "वीरेन्द्रनगर",
+    "countryId": "NP",
+    "areaSqKm": 30213
+  },
+  {
+    "id": "NP-P7",
+    "provinceNumber": 7,
+    "name": "Sudurpashchim Province",
+    "nameNp": "सुदूरपश्चिम प्रदेश",
+    "headquarters": "Godawari",
+    "headquartersNp": "गोदावरी",
+    "countryId": "NP",
+    "areaSqKm": 19539
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "NP",
+  "code": "NP",
+  "iso3": "NPL",
+  "numericCode": "524",
+  "name": "Nepal",
+  "nameNp": "नेपाल",
+  "capital": "Kathmandu",
+  "capitalNp": "काठमाडौँ",
+  "callingCode": "+977",
+  "currencyCode": "NPR",
+  "totalProvinces": 7,
+  "totalDistricts": 77,
+  "totalMunicipalities": 753,
+  "totalWards": 6743
+}

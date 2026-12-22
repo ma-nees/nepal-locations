@@ -1,0 +1,874 @@
+[
+  {
+    "id": "NP-LOC-0001",
+    "name": "Lazimpat",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0002",
+    "name": "Thamel",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0003",
+    "name": "Baneshwor",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0004",
+    "name": "Baluwatar",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0005",
+    "name": "Maharajgunj",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0006",
+    "name": "Kalanki",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0007",
+    "name": "Koteshwor",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0008",
+    "name": "Chabahil",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0009",
+    "name": "Bouddha",
+    "type": "landmark",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0010",
+    "name": "Naxal",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0011",
+    "name": "Durbarmarg",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0012",
+    "name": "Putalisadak",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0013",
+    "name": "New Road",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0014",
+    "name": "Swayambhu",
+    "type": "landmark",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0015",
+    "name": "Tripureshwor",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0016",
+    "name": "Kalimati",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0017",
+    "name": "Jorpati",
+    "type": "tole",
+    "municipalityId": "NP-M2701",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0018",
+    "name": "Jhamsikhel",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0019",
+    "name": "Sanepa",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0020",
+    "name": "Patan Durbar Square",
+    "type": "landmark",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0021",
+    "name": "Jawalakhel",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0022",
+    "name": "Kupondole",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0023",
+    "name": "Satdobato",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0024",
+    "name": "Pulchowk",
+    "type": "chowk",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0025",
+    "name": "Lagankhel",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0026",
+    "name": "Ekantakuna",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0027",
+    "name": "Imadol",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0028",
+    "name": "Nakhipot",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0029",
+    "name": "Bhaisepati",
+    "type": "tole",
+    "municipalityId": "NP-M2901",
+    "districtId": "NP-D29",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0030",
+    "name": "Suryabinayak",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0031",
+    "name": "Kamalbinayak",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0032",
+    "name": "Dattatreya",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0033",
+    "name": "Taumadhi",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0034",
+    "name": "Byasi",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0035",
+    "name": "Sallaghari",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0036",
+    "name": "Liwali",
+    "type": "tole",
+    "municipalityId": "NP-M2301",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0037",
+    "name": "Thimi",
+    "type": "tole",
+    "municipalityId": "NP-M2304",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0038",
+    "name": "Bode",
+    "type": "tole",
+    "municipalityId": "NP-M2304",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0039",
+    "name": "Gatthaghar",
+    "type": "tole",
+    "municipalityId": "NP-M2304",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0040",
+    "name": "Lokanthali",
+    "type": "tole",
+    "municipalityId": "NP-M2304",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0041",
+    "name": "Kaushaltar",
+    "type": "tole",
+    "municipalityId": "NP-M2304",
+    "districtId": "NP-D23",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0042",
+    "name": "Hattigauda",
+    "type": "tole",
+    "municipalityId": "NP-M2710",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0043",
+    "name": "Chapali",
+    "type": "tole",
+    "municipalityId": "NP-M2710",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0044",
+    "name": "Kapan",
+    "type": "tole",
+    "municipalityId": "NP-M2710",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0045",
+    "name": "Golfutar",
+    "type": "tole",
+    "municipalityId": "NP-M2710",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0046",
+    "name": "Pasikot",
+    "type": "tole",
+    "municipalityId": "NP-M2710",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0047",
+    "name": "Gongabu",
+    "type": "tole",
+    "municipalityId": "NP-M2706",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0048",
+    "name": "Samakhusi",
+    "type": "tole",
+    "municipalityId": "NP-M2706",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0049",
+    "name": "Dhapasi",
+    "type": "tole",
+    "municipalityId": "NP-M2706",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0050",
+    "name": "Basundhara",
+    "type": "tole",
+    "municipalityId": "NP-M2706",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0051",
+    "name": "Grande",
+    "type": "tole",
+    "municipalityId": "NP-M2706",
+    "districtId": "NP-D27",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0052",
+    "name": "Lakeside",
+    "type": "tole",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0053",
+    "name": "Mahendrapul",
+    "type": "tole",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0054",
+    "name": "Chipledhunga",
+    "type": "tole",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0055",
+    "name": "Prithvi Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0056",
+    "name": "New Road",
+    "type": "tole",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0057",
+    "name": "Bagar",
+    "type": "tole",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0058",
+    "name": "Srijana Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0059",
+    "name": "Birauta",
+    "type": "tole",
+    "municipalityId": "NP-M3801",
+    "districtId": "NP-D38",
+    "provinceId": "NP-P4",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0060",
+    "name": "Traffic Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M0609",
+    "districtId": "NP-D06",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0061",
+    "name": "Bargachhi",
+    "type": "tole",
+    "municipalityId": "NP-M0609",
+    "districtId": "NP-D06",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0062",
+    "name": "Tintolia",
+    "type": "tole",
+    "municipalityId": "NP-M0609",
+    "districtId": "NP-D06",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0063",
+    "name": "Kanya Marg",
+    "type": "tole",
+    "municipalityId": "NP-M0609",
+    "districtId": "NP-D06",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0064",
+    "name": "Rani",
+    "type": "tole",
+    "municipalityId": "NP-M0609",
+    "districtId": "NP-D06",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0065",
+    "name": "Narayangadh",
+    "type": "tole",
+    "municipalityId": "NP-M2401",
+    "districtId": "NP-D24",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0066",
+    "name": "Chaubiskoti",
+    "type": "tole",
+    "municipalityId": "NP-M2401",
+    "districtId": "NP-D24",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0067",
+    "name": "Hakim Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M2401",
+    "districtId": "NP-D24",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0068",
+    "name": "Pulchowk",
+    "type": "chowk",
+    "municipalityId": "NP-M2401",
+    "districtId": "NP-D24",
+    "provinceId": "NP-P3",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0069",
+    "name": "Ghantaghar",
+    "type": "tole",
+    "municipalityId": "NP-M1501",
+    "districtId": "NP-D15",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0070",
+    "name": "Adarshnagar",
+    "type": "tole",
+    "municipalityId": "NP-M1501",
+    "districtId": "NP-D15",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0071",
+    "name": "Maisthan",
+    "type": "tole",
+    "municipalityId": "NP-M1501",
+    "districtId": "NP-D15",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0072",
+    "name": "Murli",
+    "type": "tole",
+    "municipalityId": "NP-M1501",
+    "districtId": "NP-D15",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0073",
+    "name": "Janaki Mandir",
+    "type": "landmark",
+    "municipalityId": "NP-M2001",
+    "districtId": "NP-D20",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0074",
+    "name": "Ramananda Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M2001",
+    "districtId": "NP-D20",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0075",
+    "name": "Bhanu Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M2001",
+    "districtId": "NP-D20",
+    "provinceId": "NP-P2",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0076",
+    "name": "Traffic Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M4901",
+    "districtId": "NP-D49",
+    "provinceId": "NP-P5",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0077",
+    "name": "Golpark",
+    "type": "tole",
+    "municipalityId": "NP-M4901",
+    "districtId": "NP-D49",
+    "provinceId": "NP-P5",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0078",
+    "name": "Milanchowk",
+    "type": "chowk",
+    "municipalityId": "NP-M4901",
+    "districtId": "NP-D49",
+    "provinceId": "NP-P5",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0079",
+    "name": "Kalikanagar",
+    "type": "tole",
+    "municipalityId": "NP-M4901",
+    "districtId": "NP-D49",
+    "provinceId": "NP-P5",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0080",
+    "name": "Bhanuchowk",
+    "type": "chowk",
+    "municipalityId": "NP-M1106",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0081",
+    "name": "Putali Line",
+    "type": "tole",
+    "municipalityId": "NP-M1106",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0082",
+    "name": "Chhata Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M1106",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0083",
+    "name": "Vijayapur",
+    "type": "tole",
+    "municipalityId": "NP-M1106",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0084",
+    "name": "Itahari Chowk",
+    "type": "chowk",
+    "municipalityId": "NP-M1105",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0085",
+    "name": "Tarahara",
+    "type": "tole",
+    "municipalityId": "NP-M1105",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0086",
+    "name": "Jhumka",
+    "type": "tole",
+    "municipalityId": "NP-M1105",
+    "districtId": "NP-D11",
+    "provinceId": "NP-P1",
+    "verificationStatus": "verified",
+    "source": "nepal-locations curated urban locality registry"
+  },
+  {
+    "id": "NP-LOC-0087",
+    "name": "Bhairahawa",
+    "nameNp": "भैरहवा",
+    "type": "town",
+    "municipalityId": "NP-M4905",
+    "districtId": "NP-D49",
+    "provinceId": "NP-P5",
+    "postalCode": "32900",
+    "verificationStatus": "verified",
+    "source": "Nepal Postal Service / Siddharthanagar Municipality"
+  }
+]

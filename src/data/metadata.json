@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "lastVerified": "2026-12-22",
+  "sources": [
+    {
+      "name": "Ministry of Federal Affairs and General Administration (MoFAGA), Government of Nepal",
+      "url": "https://sthaniya.gov.np",
+      "description": "Official registry of 7 provinces, 77 districts, 753 local levels, and 6,743 wards."
+    },
+    {
+      "name": "National Statistics Office (NSO / CBS Nepal)",
+      "description": "Administrative division names, classifications, and ward counts."
+    }
+  ],
+  "counts": {
+    "provinces": 7,
+    "districts": 77,
+    "municipalities": 753,
+    "metropolitanCities": 6,
+    "subMetropolitanCities": 11,
+    "urbanMunicipalities": 276,
+    "ruralMunicipalities": 460,
+    "wards": 6743
+  },
+  "notes": [
+    "All 7 provinces, 77 districts, 753 local levels, and 6,743 ward counts are verified against official Government of Nepal classifications.",
+    "Informal localities (toles, chowks, settlements, villages, landmarks) are maintained separately in localities.json with explicit verificationStatus."
+  ]
+}
