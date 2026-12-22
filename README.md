@@ -341,6 +341,8 @@ const districts = require("nepal-locations/data/districts");
 - **TypeScript:** Built with `strict: true` and `noUncheckedIndexedAccess: true`. Ships `.d.ts` (ESM) and `.d.cts` (CJS) declarations, verified under `moduleResolution: "NodeNext"`.
 - **Node.js:** `engines.node` targets `>=18.0.0`. Directly tested on Node.js `v22.13.1` in both ESM and CommonJS.
 - **Browser / Edge:** Compiled to `ES2022` using standard JavaScript data structures with zero Node.js built-ins or runtime dependencies (browser runtimes are not directly executed in the test suite).
+- **Immutability:** All returned dataset objects (`country`, `provinces`, `districts`, `municipalities`, `wards`, `localities`, and `searchLocations` results) are deeply frozen (`Object.freeze`) at runtime so consumers cannot accidentally mutate shared state.
+- **Performance:** Parent-ID lookups (`getDistricts({ provinceId })`, `getMunicipalities({ districtId })`) use pre-built `Map` indexes (`> 2.5M ops/s` in Node `v22.13.1`), and `searchLocations` uses pre-normalized candidate indexes (`> 4,000 ops/s`). Run `npm run benchmark` to reproduce locally.
 - **Predictable Error Handling:**
   - ID lookups return `undefined` on invalid, empty, or nullish IDs without throwing.
   - Filter & search functions return `[]` on empty queries or unmatched filters.

@@ -153,6 +153,13 @@ describe("nepal-locations administrative hierarchy", () => {
     expect(paginated.items).toHaveLength(17);
     expect(paginated.total).toBe(77);
     expect(paginated.hasMore).toBe(false);
+
+    const nanPaginated = paginate(getProvinces(), {
+      limit: Number.NaN,
+      offset: Number.NaN,
+    });
+    expect(nanPaginated.items).toHaveLength(7);
+    expect(nanPaginated.offset).toBe(0);
   });
 
   it("retrieves localities separately from administrative divisions", () => {

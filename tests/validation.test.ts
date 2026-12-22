@@ -76,4 +76,34 @@ describe("dataset integrity validation", () => {
     expect(badLocalityIssues.some((i) => i.code === "INVALID_WARD_NUMBER")).toBe(true);
     expect(badLocalityIssues.some((i) => i.code === "UNVERIFIED_LOCALITY")).toBe(true);
   });
+
+  it("detects invalid locality types, postal codes, coordinates, missing provenance, and warning categories", () => {
+    const muniMap = new Map(municipalities.map((m) => [m.id, m]));
+    const issues = validateLocalities(
+      [
+        {
+          ...localities[0]!,
+          id: "BAD-ID",
+          type: "invalid_type" as unknown as (typeof localities)[0]["type"],
+          postalCode: "12",
+          coordinates: { latitude: 200, longitude: 85 },
+          source: "",
+          verificationDate: "",
+        },
+      ],
+      muniMap,
+    );
+
+    expect(issues.some((i) => i.code === "NON_STANDARD_ID_FORMAT")).toBe(true);
+    expect(issues.some((i) => i.code === "INVALID_LOCALITY_TYPE")).toBe(true);
+    expect(issues.some((i) => i.code === "INVALID_POSTAL_CODE")).toBe(true);
+    expect(issues.some((i) => i.code === "INVALID_COORDINATES")).toBe(true);
+    expect(issues.some((i) => i.code === "MISSING_LOCALITY_PROVENANCE")).toBe(true);
+
+    const report = validateDatasets();
+    expect(
+      report.warnings.every((w) => w.category === "requires_verification"),
+    ).toBe(true);
+    expect(report.infos.every((i) => i.category === "expected")).toBe(true);
+  });
 });

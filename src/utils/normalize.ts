@@ -93,6 +93,18 @@ export function normalizeGeoText(value?: string): string {
     .trim();
 }
 
+function safeOffset(value?: number): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.floor(value))
+    : 0;
+}
+
+function safeLimit(value: number | undefined, fallback: number): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.floor(value))
+    : fallback;
+}
+
 /**
  * Applies optional `offset` and `limit` slicing to an array.
  */
@@ -100,11 +112,11 @@ export function applyPagination<T>(
   items: readonly T[],
   options?: PaginationOptions,
 ): T[] {
-  const offset = Math.max(0, options?.offset ?? 0);
+  const offset = safeOffset(options?.offset);
   if (options?.limit === undefined) {
     return offset === 0 ? [...items] : items.slice(offset);
   }
-  const limit = Math.max(0, options.limit);
+  const limit = safeLimit(options.limit, items.length);
   return items.slice(offset, offset + limit);
 }
 
@@ -115,9 +127,8 @@ export function paginate<T>(
   items: readonly T[],
   options?: PaginationOptions,
 ): PaginatedResult<T> {
-  const offset = Math.max(0, options?.offset ?? 0);
-  const limit =
-    options?.limit !== undefined ? Math.max(0, options.limit) : items.length;
+  const offset = safeOffset(options?.offset);
+  const limit = safeLimit(options?.limit, items.length);
   const sliced = items.slice(offset, offset + limit);
   return {
     items: sliced,
