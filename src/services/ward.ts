@@ -12,21 +12,34 @@ function toNepaliNumber(num: number): string {
     .join("");
 }
 
-function buildWard(muni: Municipality, wardNumber: number): Ward {
-  return {
-    id: `${muni.id}-W${String(wardNumber).padStart(2, "0")}`,
-    wardNumber,
-    name: `Ward No. ${wardNumber}`,
-    nameNp: `वडा नं. ${toNepaliNumber(wardNumber)}`,
-    municipalityId: muni.id,
-    districtId: muni.districtId,
-    provinceId: muni.provinceId,
-  };
+const wardCacheByMunicipality = new Map<string, readonly Ward[]>();
+
+function getOrBuildMunicipalityWards(muni: Municipality): readonly Ward[] {
+  const cached = wardCacheByMunicipality.get(muni.id);
+  if (cached) return cached;
+
+  const built: Ward[] = [];
+  for (let w = 1; w <= muni.wardCount; w++) {
+    built.push(
+      Object.freeze({
+        id: `${muni.id}-W${String(w).padStart(2, "0")}`,
+        wardNumber: w,
+        name: `Ward No. ${w}`,
+        nameNp: `वडा नं. ${toNepaliNumber(w)}`,
+        municipalityId: muni.id,
+        districtId: muni.districtId,
+        provinceId: muni.provinceId,
+      }),
+    );
+  }
+  const frozen = Object.freeze(built);
+  wardCacheByMunicipality.set(muni.id, frozen);
+  return frozen;
 }
 
 /**
- * Returns ward records, optionally filtered by `municipalityId`, `districtId`, `provinceId`,
- * or `wardNumber`.
+ * Returns frozen ward records, optionally filtered by `municipalityId`, `districtId`,
+ * `provinceId`, or `wardNumber`.
  */
 export function getWards(filter?: WardFilter): Ward[] {
   let targetMunicipalities: readonly Municipality[] = municipalities;
@@ -52,27 +65,27 @@ export function getWards(filter?: WardFilter): Ward[] {
 
   const wards: Ward[] = [];
   for (const muni of targetMunicipalities) {
+    const muniWards = getOrBuildMunicipalityWards(muni);
     if (filter?.wardNumber !== undefined) {
       if (
         Number.isInteger(filter.wardNumber) &&
         filter.wardNumber >= 1 &&
         filter.wardNumber <= muni.wardCount
       ) {
-        wards.push(buildWard(muni, filter.wardNumber));
+        const w = muniWards[filter.wardNumber - 1];
+        if (w) wards.push(w);
       }
       continue;
     }
 
-    for (let w = 1; w <= muni.wardCount; w++) {
-      wards.push(buildWard(muni, w));
-    }
+    wards.push(...muniWards);
   }
 
   return applyPagination(wards, filter);
 }
 
 /**
- * Looks up a specific ward by municipality ID and ward number.
+ * Looks up a specific frozen ward by municipality ID and ward number.
  */
 export function getWard(
   municipalityId: string,
@@ -88,11 +101,11 @@ export function getWard(
   }
   const muni = getMunicipalityById(municipalityId);
   if (!muni || wardNumber > muni.wardCount) return undefined;
-  return buildWard(muni, wardNumber);
+  return getOrBuildMunicipalityWards(muni)[wardNumber - 1];
 }
 
 /**
- * Looks up a ward by its standardized ID (e.g. `"NP-M2706-W01"`).
+ * Looks up a frozen ward by its standardized ID (e.g. `"NP-M2706-W01"`).
  */
 export function getWardById(id: string): Ward | undefined {
   if (typeof id !== "string" || !id.trim()) return undefined;

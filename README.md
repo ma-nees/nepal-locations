@@ -297,10 +297,13 @@ const matched = matchReverseGeocodeToNepal({
 
 ### Search, Address & Validation
 - `searchLocations(query: string, options?: SearchOptions): SearchResultItem[]`
-- `validateAddress(input: NepalAddressInput): AddressValidationResult`
-- `createNepalAddress(input: NepalAddressInput): NepalAddress`
+- `validateCoordinates(coordinates: Coordinates | null | undefined, options?: CoordinateValidationOptions): CoordinateValidationResult`
+- `NEPAL_APPROXIMATE_BOUNDS` — Approximate WGS84 bounding envelope (`26.347..30.447`, `80.058..88.201`, not an exact political border)
+- `validateAddress(input: NepalAddressInput, options?: { requireNepalBounds?: boolean }): AddressValidationResult`
+- `createNepalAddress(input: NepalAddressInput, options?: { requireNepalBounds?: boolean }): NepalAddress`
 - `formatNepalAddress(address: NepalAddress, options?: { locale?: "en" | "np"; includeCountry?: boolean; includePostalCode?: boolean }): string`
 - `matchReverseGeocodeToNepal(address: NominatimAddress): ReverseGeocodeResult`
+- `matchReverseGeocodeDetailed(address: NominatimAddress): DetailedReverseGeocodeResult`
 - `paginate<T>(items: readonly T[], options?: PaginationOptions): PaginatedResult<T>`
 - `validateDatasets(bundle?: DatasetBundle): ValidationReport`
 

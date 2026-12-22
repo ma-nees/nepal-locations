@@ -134,6 +134,11 @@ export type LocalityType =
 export type VerificationStatus = "verified" | "unverified";
 
 /**
+ * Evidence confidence level for locality provenance.
+ */
+export type ProvenanceConfidence = "high" | "medium" | "low";
+
+/**
  * Informal locality, tole, settlement, chowk, town, or landmark.
  */
 export interface Locality {
@@ -149,6 +154,10 @@ export interface Locality {
   coordinates?: Coordinates;
   verificationStatus: VerificationStatus;
   source?: string;
+  sourceUrl?: string;
+  verificationDate?: string;
+  verificationMethod?: string;
+  confidence?: ProvenanceConfidence;
 }
 
 /**
@@ -359,13 +368,83 @@ export interface ReverseGeocodeResult {
   matchedBy?: "exact" | "alias" | "fuzzy";
 }
 
+export interface ReverseGeocodeCandidate {
+  entityType: "province" | "district" | "municipality";
+  id: string;
+  name: string;
+  nameNp: string;
+}
+
+/**
+ * Detailed reverse-geocode matching result with provenance, ambiguity candidates,
+ * and heuristic match-quality score (not a statistical probability).
+ */
+export interface DetailedReverseGeocodeResult {
+  matched: {
+    province?: Province;
+    district?: District;
+    municipality?: Municipality;
+    locality?: Locality;
+    tole?: string;
+    street?: string;
+  };
+  unmatched: {
+    state?: string;
+    district?: string;
+    city?: string;
+    tole?: string;
+  };
+  ambiguous: {
+    province: boolean;
+    district: boolean;
+    municipality: boolean;
+  };
+  candidates: ReverseGeocodeCandidate[];
+  matchMethod: "exact" | "alias" | "fuzzy" | "none";
+  /** Heuristic match-quality score in [0, 1] (1.0 exact, 0.85 alias, 0.6 fuzzy, 0.3 ambiguous, 0 unmatched). */
+  confidence: number;
+  missingFields: Array<"state" | "district" | "city" | "tole" | "street">;
+  legacy: ReverseGeocodeResult;
+}
+
+export interface CoordinateValidationOptions {
+  /** Check whether coordinates fall inside Nepal's approximate bounding envelope. */
+  checkNepalBounds?: boolean;
+  /** Fail validation if coordinates fall outside Nepal's approximate bounding envelope. */
+  requireNepalBounds?: boolean;
+  /** Optional custom bounding box override. */
+  bounds?: {
+    minLat: number;
+    maxLat: number;
+    minLng: number;
+    maxLng: number;
+  };
+}
+
+export interface CoordinateValidationResult {
+  globallyValid: boolean;
+  withinNepalBounds: boolean;
+  valid: boolean;
+  message?: string;
+}
+
+/**
+ * Warning classification category for dataset validation.
+ */
+export type ValidationCategory =
+  | "expected"
+  | "requires_verification"
+  | "data_quality_issue"
+  | "invalid_record";
+
 /**
  * Data validation issue reported by `validateDatasets`.
  */
 export interface ValidationIssue {
   severity: "error" | "warning" | "info";
+  category?: ValidationCategory;
   code: string;
-  entityType: "country" | "province" | "district" | "municipality" | "ward" | "locality";
+  entityType: "country" | "province" | "district" | "municipality" | "ward" | "locality" | "metadata";
   entityId?: string;
   message: string;
 }

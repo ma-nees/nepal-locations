@@ -8,23 +8,30 @@ import {
 } from "../utils/normalize.js";
 import { getProvinceByName } from "./province.js";
 
-const districtByIdMap = new Map<string, District>(
-  districts.map((d) => [d.id.toUpperCase(), d]),
-);
+const districtByIdMap = new Map<string, District>();
+const districtsByProvinceId = new Map<string, District[]>();
+
+for (const d of districts) {
+  districtByIdMap.set(d.id.toUpperCase(), d);
+  const provKey = d.provinceId.toUpperCase();
+  const list = districtsByProvinceId.get(provKey);
+  if (list) list.push(d);
+  else districtsByProvinceId.set(provKey, [d]);
+}
 
 /**
- * Returns districts, optionally filtered by `provinceId` or `provinceName` and paginated.
+ * Returns districts, optionally filtered by `provinceId`, `provinceName`, or `ecologicalBelt`.
  */
 export function getDistricts(filter?: DistrictFilter): District[] {
   let result: readonly District[] = districts;
 
   if (filter?.provinceId !== undefined) {
-    const targetId = filter.provinceId.trim().toUpperCase();
-    result = result.filter((d) => d.provinceId.toUpperCase() === targetId);
+    if (typeof filter.provinceId !== "string") return [];
+    result = districtsByProvinceId.get(filter.provinceId.trim().toUpperCase()) ?? [];
   } else if (filter?.provinceName !== undefined) {
     const prov = getProvinceByName(filter.provinceName);
     if (!prov) return [];
-    result = result.filter((d) => d.provinceId === prov.id);
+    result = districtsByProvinceId.get(prov.id.toUpperCase()) ?? [];
   }
 
   if (filter?.ecologicalBelt !== undefined) {
@@ -38,7 +45,7 @@ export function getDistricts(filter?: DistrictFilter): District[] {
  * Looks up a district by its standardized ID (e.g. `"NP-D27"`).
  */
 export function getDistrictById(id: string): District | undefined {
-  if (!id || !id.trim()) return undefined;
+  if (typeof id !== "string" || !id.trim()) return undefined;
   return districtByIdMap.get(id.trim().toUpperCase());
 }
 

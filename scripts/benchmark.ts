@@ -8,47 +8,72 @@ import {
   getProvinceById,
   getProvinces,
   getWards,
-  matchReverseGeocodeToNepal,
+  matchReverseGeocodeDetailed,
   searchLocations,
   validateAddress,
 } from "../src/index.js";
 
+const WARMUP_ITERS = 200;
+const SAMPLES = 5;
+
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted[mid] ?? 0;
+}
+
 function bench(label: string, iterations: number, fn: () => void): void {
-  const start = performance.now();
-  for (let i = 0; i < iterations; i++) {
-    fn();
+  for (let i = 0; i < WARMUP_ITERS; i++) fn();
+
+  const sampleMs: number[] = [];
+  for (let s = 0; s < SAMPLES; s++) {
+    const start = performance.now();
+    for (let i = 0; i < iterations; i++) fn();
+    sampleMs.push(performance.now() - start);
   }
-  const elapsedMs = performance.now() - start;
-  const opsPerSec = Math.round((iterations / elapsedMs) * 1000);
+
+  const minMs = Math.min(...sampleMs);
+  const maxMs = Math.max(...sampleMs);
+  const avgMs = sampleMs.reduce((a, b) => a + b, 0) / sampleMs.length;
+  const medMs = median(sampleMs);
+  const opsPerSec = Math.round((iterations / medMs) * 1000);
+
   console.log(
-    `${label.padEnd(36)} ${iterations.toLocaleString().padStart(8)} ops | ${elapsedMs.toFixed(2).padStart(8)} ms | ${opsPerSec.toLocaleString().padStart(10)} ops/s`,
+    `${label.padEnd(34)} ${iterations.toLocaleString().padStart(7)} ops | med ${medMs.toFixed(2).padStart(6)}ms (min ${minMs.toFixed(2)}, avg ${avgMs.toFixed(2)}, max ${maxMs.toFixed(2)}) | ${opsPerSec.toLocaleString().padStart(10)} ops/s`,
   );
 }
 
-console.log("nepal-locations benchmark (Node.js " + process.version + ")\n");
+const memBefore = process.memoryUsage().heapUsed;
+console.log(
+  `nepal-locations benchmark | Node ${process.version} | warmup=${WARMUP_ITERS} | samples=${SAMPLES}`,
+);
+console.log(
+  "Dataset: 7 provinces, 77 districts, 753 municipalities, 6,743 wards, 87 localities\n",
+);
+
 bench("getProvinces()", 50_000, () => getProvinces());
 bench("getProvinceById('NP-P3')", 50_000, () => getProvinceById("NP-P3"));
 bench("getDistrictById('NP-D27')", 50_000, () => getDistrictById("NP-D27"));
-bench("getDistricts({ provinceId })", 10_000, () =>
+bench("getDistricts({ provinceId })", 20_000, () =>
   getDistricts({ provinceId: "NP-P3" }),
 );
 bench("getMunicipalityById('NP-M2701')", 50_000, () =>
   getMunicipalityById("NP-M2701"),
 );
-bench("getMunicipalities({ districtId })", 5_000, () =>
+bench("getMunicipalities({ districtId })", 20_000, () =>
   getMunicipalities({ districtId: "NP-D27" }),
 );
-bench("getWards({ municipalityId })", 10_000, () =>
+bench("getWards({ municipalityId })", 20_000, () =>
   getWards({ municipalityId: "NP-M2701" }),
 );
-bench("getLocalities({ municipalityId })", 10_000, () =>
+bench("getLocalities({ municipalityId })", 20_000, () =>
   getLocalities({ municipalityId: "NP-M2701" }),
 );
-bench("searchLocations('Bhairahawa')", 2_000, () =>
+bench("searchLocations('Bhairahawa')", 5_000, () =>
   searchLocations("Bhairahawa"),
 );
-bench("searchLocations('पोखरा')", 2_000, () => searchLocations("पोखरा"));
-bench("validateAddress(valid)", 5_000, () =>
+bench("searchLocations('पोखरा')", 5_000, () => searchLocations("पोखरा"));
+bench("validateAddress(valid)", 10_000, () =>
   validateAddress({
     provinceId: "NP-P3",
     districtName: "Kathmandu",
@@ -57,8 +82,8 @@ bench("validateAddress(valid)", 5_000, () =>
     locality: "Lazimpat",
   }),
 );
-bench("matchReverseGeocodeToNepal()", 2_000, () =>
-  matchReverseGeocodeToNepal({
+bench("matchReverseGeocodeDetailed()", 5_000, () =>
+  matchReverseGeocodeDetailed({
     state: "Bagmati Province",
     district: "Kathmandu District",
     city: "Kathmandu",
@@ -66,3 +91,9 @@ bench("matchReverseGeocodeToNepal()", 2_000, () =>
     road: "Lazimpat Road",
   }),
 );
+
+const memDeltaMb = (
+  (process.memoryUsage().heapUsed - memBefore) /
+  (1024 * 1024)
+).toFixed(2);
+console.log(`\nHeap delta: ${memDeltaMb} MB`);

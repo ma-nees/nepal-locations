@@ -20,8 +20,10 @@ import {
   getWardById,
   getWards,
   matchReverseGeocodeToNepal,
+  NEPAL_APPROXIMATE_BOUNDS,
   paginate,
   validateAddress,
+  validateCoordinates,
 } from "../src/index.js";
 
 describe("nepal-locations administrative hierarchy", () => {
@@ -246,12 +248,67 @@ describe("NepalAddress model & reverse geocoding", () => {
     ).toThrow(/Invalid Nepal address/);
   });
 
-  it("enforces immutable data access and handles null/undefined inputs safely", () => {
+  it("enforces runtime immutability across all data-returning functions", () => {
     const country = getCountry();
     expect(Object.isFrozen(country)).toBe(true);
     const provinces = getProvinces();
     expect(Object.isFrozen(provinces[0])).toBe(true);
+    const ward = getWard("NP-M2701", 1)!;
+    expect(Object.isFrozen(ward)).toBe(true);
+    expect(() => {
+      (ward as unknown as { name: string }).name = "Mutated";
+    }).toThrow(TypeError);
+  });
 
+  it("validates coordinates globally and against Nepal approximate bounds", () => {
+    const ktm = validateCoordinates(
+      { latitude: 27.7172, longitude: 85.324 },
+      { checkNepalBounds: true },
+    );
+    expect(ktm.globallyValid).toBe(true);
+    expect(ktm.withinNepalBounds).toBe(true);
+    expect(ktm.valid).toBe(true);
+
+    const delhi = validateCoordinates(
+      { latitude: 28.6139, longitude: 77.209 },
+      { requireNepalBounds: true },
+    );
+    expect(delhi.globallyValid).toBe(true);
+    expect(delhi.withinNepalBounds).toBe(false);
+    expect(delhi.valid).toBe(false);
+
+    expect(
+      validateCoordinates({ latitude: 95, longitude: 85 }).globallyValid,
+    ).toBe(false);
+    expect(
+      validateCoordinates({ latitude: 27, longitude: 190 }).globallyValid,
+    ).toBe(false);
+    expect(validateCoordinates(null).valid).toBe(false);
+    expect(validateCoordinates(undefined).valid).toBe(false);
+    expect(
+      validateCoordinates({
+        latitude: NEPAL_APPROXIMATE_BOUNDS.minLat,
+        longitude: NEPAL_APPROXIMATE_BOUNDS.minLng,
+      }).withinNepalBounds,
+    ).toBe(true);
+
+    const addrOut = validateAddress(
+      {
+        provinceId: "NP-P3",
+        districtName: "Kathmandu",
+        municipalityName: "Kathmandu Metropolitan City",
+        wardNumber: 1,
+        coordinates: { latitude: 28.6139, longitude: 77.209 },
+      },
+      { requireNepalBounds: true },
+    );
+    expect(addrOut.valid).toBe(false);
+    expect(addrOut.errors.some((e) => e.code === "COORDINATES_OUTSIDE_NEPAL")).toBe(
+      true,
+    );
+  });
+
+  it("handles null/undefined inputs and empty filters safely", () => {
     expect(getProvinceById(undefined as unknown as string)).toBeUndefined();
     expect(getDistrictById(null as unknown as string)).toBeUndefined();
     expect(getMunicipalityById(undefined as unknown as string)).toBeUndefined();
