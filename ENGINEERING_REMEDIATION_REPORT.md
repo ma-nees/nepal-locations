@@ -52,25 +52,25 @@
 
 ## 3. Verification, Coverage & Benchmark Results
 
-- `npm run validate:data`: **Passed** (`0` errors, `86` `MISSING_LOCALITY_NEPALI_NAME` warnings, `94` info notices)
+- `npm run validate:data`: **Passed** (`0` errors, `172` warnings: `86` `MISSING_LOCALITY_NEPALI_NAME` + `86` `UNVERIFIED_LOCALITY`, `94` info notices)
 - `npm run typecheck`: **Passed** (`0` errors)
 - `npm run lint`: **Passed** (`0` errors)
-- `npm run test:coverage`: **4/4 files, 31/31 tests passed** (`75.19%` Stmts/Lines, `75.32%` Branch, `100%` Funcs; `src/services/` `93.43%` Stmts)
+- `npm run test:coverage`: **4/4 files, 34/34 tests passed** (`84.84%` Stmts/Lines, `82.33%` Branch, `100%` Funcs; `src/services/` `95.56%` Stmts)
 - `npm run build`: **Passed** (`0` errors, `0` warnings)
-- `npm pack --dry-run`: `nepal-locations-1.0.0.tgz` (`97.3 kB` packed, `824.8 kB` unpacked, `48` files)
+- `npm pack --dry-run`: `nepal-locations-1.0.0.tgz` (`97.4 kB` packed, `829.3 kB` unpacked, `48` files)
 - Clean consumer verification (`sample-app`): `ESM smoke test PASSED!`, `CJS smoke test PASSED!`, `tsc -p tsconfig.nodenext.json` **Passed** (`0` errors).
 
-### Benchmark Highlights (`npm run benchmark`, Node `v22.13.1`, warmup=200, samples=5)
-- `getDistricts({ provinceId })`: `3,783,365 ops/s` (baseline `32,363 ops/s` — **117x faster**)
-- `getMunicipalities({ districtId })`: `2,567,460 ops/s` (baseline `4,003 ops/s` — **641x faster**)
-- `getWards({ municipalityId })`: `2,326,312 ops/s` (baseline `17,642 ops/s` — **132x faster**)
-- `getLocalities({ municipalityId })`: `6,682,035 ops/s` (baseline `16,009 ops/s` — **417x faster**)
-- `searchLocations('Bhairahawa')`: `4,925 ops/s` (baseline `286 ops/s` — **17x faster**)
-- `searchLocations('पोखरा')`: `4,026 ops/s` (baseline `354 ops/s` — **11x faster**)
-- `matchReverseGeocodeDetailed()`: `15,125 ops/s` (baseline `4,439 ops/s` — **3.4x faster**)
+### Benchmark Highlights (`npm run benchmark`, Node `v22.13.1`, warmup=200, samples=20)
+- `getDistricts({ provinceId })`: `3,670,937 ops/s` (historical baseline `32,363 ops/s` — **113x faster**)
+- `getMunicipalities({ districtId })`: `5,059,577 ops/s` (historical baseline `4,003 ops/s` — **1,264x faster**)
+- `getWards({ municipalityId })`: `1,461,913 ops/s` (historical baseline `17,642 ops/s` — **83x faster**)
+- `getLocalities({ municipalityId })`: `3,784,868 ops/s` (historical baseline `16,009 ops/s` — **236x faster**)
+- `searchLocations('Bhairahawa')`: `4,163 ops/s` (historical baseline `286 ops/s` — **14.5x faster**)
+- `searchLocations('पोखरा')`: `4,400 ops/s` (historical baseline `354 ops/s` — **12.4x faster**)
+- `matchReverseGeocodeDetailed()`: `17,039 ops/s` (historical baseline `4,439 ops/s` — **3.8x faster**)
 
 ---
 
 ## 4. Remaining Warnings & Release Readiness
-- **Remaining Warnings:** `86` `MISSING_LOCALITY_NEPALI_NAME` (`requires_verification`) and `94` `info` notices (`expected`). Intentionally preserved until verified Devanagari names/ward numbers are sourced.
+- **Remaining Warnings:** `86` `MISSING_LOCALITY_NEPALI_NAME` + `86` `UNVERIFIED_LOCALITY` (`requires_verification`) and `94` `info` notices (`expected`). Intentionally preserved until independent verification and Devanagari names are sourced.
 - **Release Readiness:** All quality gates pass on `feat/remediation-v1.1.0`. Ready for your review before merging to `main` or publishing.

@@ -1,9 +1,8 @@
 # Known Limitations — `nepal-locations`
 
 1. **Curated Locality Coverage (`src/data/localities.json`):**
-   - Contains `87` curated urban toles, chowks, towns, and landmarks across `15` municipalities; it is not an exhaustive directory of every village or rural settlement in Nepal.
-   - `86` of `87` localities currently have English names only (`MISSING_LOCALITY_NEPALI_NAME` warnings). Devanagari names are not fabricated where unverified.
-   - `wardNumber` is omitted on all `87` localities (`LOCALITY_MISSING_WARD_NUMBER` info notices) because many urban toles span multiple wards.
+   - Contains `87` localities across `15` municipalities: `1` independently verified (`NP-LOC-0087` Bhairahawa) and `86` curated but marked `verificationStatus: "unverified"` (`UNVERIFIED_LOCALITY` + `MISSING_LOCALITY_NEPALI_NAME` warnings).
+   - It is not an exhaustive directory of every village or rural settlement in Nepal; Devanagari names, coordinates, and `wardNumber` are omitted rather than fabricated.
 2. **Coordinate Boundary Validation (`NEPAL_APPROXIMATE_BOUNDS`):**
    - `NEPAL_APPROXIMATE_BOUNDS` (`26.347..30.447`, `80.058..88.201`) is a rectangular WGS84 bounding envelope, **not** the exact political border polygon of Nepal. Coordinates in border-adjacent regions of India or China may fall inside the rectangle while being outside Nepal.
 3. **Postal Codes:**
