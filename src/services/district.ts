@@ -2,6 +2,7 @@ import districts from "../data/districts.js";
 import type { District, DistrictFilter } from "../types/index.js";
 import {
   applyPagination,
+  expandSearchQueries,
   normalizeGeoText,
   normalizeKey,
   normalizeText,
@@ -56,13 +57,14 @@ export function getDistrictById(id: string): District | undefined {
 export function getDistrictByName(name: string): District | undefined {
   const norm = normalizeText(name);
   if (!norm) return undefined;
+  const queries = expandSearchQueries(norm);
   const geoNorm = normalizeGeoText(name);
   const keyNorm = normalizeKey(geoNorm);
 
   return districts.find((d) => {
     const en = normalizeText(d.name);
     const np = normalizeText(d.nameNp);
-    if (en === norm || np === norm) return true;
+    if (queries.includes(en) || queries.includes(np)) return true;
     if (keyNorm && normalizeKey(d.name) === keyNorm) return true;
     return normalizeGeoText(d.name) === geoNorm || normalizeGeoText(d.nameNp) === geoNorm;
   });

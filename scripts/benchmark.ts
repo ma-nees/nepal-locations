@@ -14,12 +14,15 @@ import {
 } from "../src/index.js";
 
 const WARMUP_ITERS = 200;
-const SAMPLES = 5;
+const SAMPLES = 20;
 
-function median(values: number[]): number {
+function percentile(values: number[], p: number): number {
   const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted[mid] ?? 0;
+  const idx = Math.min(
+    sorted.length - 1,
+    Math.max(0, Math.ceil((p / 100) * sorted.length) - 1),
+  );
+  return sorted[idx] ?? 0;
 }
 
 function bench(label: string, iterations: number, fn: () => void): void {
@@ -34,12 +37,12 @@ function bench(label: string, iterations: number, fn: () => void): void {
 
   const minMs = Math.min(...sampleMs);
   const maxMs = Math.max(...sampleMs);
-  const avgMs = sampleMs.reduce((a, b) => a + b, 0) / sampleMs.length;
-  const medMs = median(sampleMs);
+  const medMs = percentile(sampleMs, 50);
+  const p95Ms = percentile(sampleMs, 95);
   const opsPerSec = Math.round((iterations / medMs) * 1000);
 
   console.log(
-    `${label.padEnd(34)} ${iterations.toLocaleString().padStart(7)} ops | med ${medMs.toFixed(2).padStart(6)}ms (min ${minMs.toFixed(2)}, avg ${avgMs.toFixed(2)}, max ${maxMs.toFixed(2)}) | ${opsPerSec.toLocaleString().padStart(10)} ops/s`,
+    `${label.padEnd(34)} ${iterations.toLocaleString().padStart(7)} ops | med ${medMs.toFixed(2).padStart(6)}ms | p95 ${p95Ms.toFixed(2).padStart(6)}ms (min ${minMs.toFixed(2)}, max ${maxMs.toFixed(2)}) | ${opsPerSec.toLocaleString().padStart(10)} ops/s`,
   );
 }
 

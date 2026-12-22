@@ -51,6 +51,10 @@ const SEARCH_ALIASES: Record<string, string[]> = {
   mahanagarpalika: ["metropolitan city"],
   easternrukum: ["eastern rukum"],
   westernrukum: ["western rukum"],
+  pachthar: ["panchthar"],
+  ramechap: ["ramechhap"],
+  parwat: ["parbat"],
+  acham: ["achham"],
 };
 
 /**

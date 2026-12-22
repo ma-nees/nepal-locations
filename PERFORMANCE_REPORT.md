@@ -1,33 +1,26 @@
 # Performance Report — `nepal-locations`
 
 **Environment:** Node.js `v22.13.1`  
-**Config:** `warmup=200`, `samples=5` (`scripts/benchmark.ts`)  
+**Config:** `warmup=200`, `samples=20` (`scripts/benchmark.ts`)  
 **Dataset:** `7` provinces, `77` districts, `753` municipalities, `6,743` wards, `87` localities
 
 ---
 
 ## Reproducible Benchmark Results (`npm run benchmark`)
 
-| Operation | Iterations | Median | Min | Avg | Max | Throughput |
+| Operation | Iterations | Median | p95 | Min | Max | Throughput |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `getProvinces()` | 50,000 | 5.18 ms | 2.15 ms | 4.78 ms | 7.88 ms | **9,660,156 ops/s** |
-| `getProvinceById('NP-P3')` | 50,000 | 6.04 ms | 5.01 ms | 6.26 ms | 8.12 ms | **8,282,808 ops/s** |
-| `getDistrictById('NP-D27')` | 50,000 | 5.99 ms | 5.64 ms | 6.71 ms | 10.05 ms | **8,352,265 ops/s** |
-| `getDistricts({ provinceId })` | 20,000 | 2.77 ms | 2.69 ms | 3.79 ms | 7.83 ms | **7,225,956 ops/s** |
-| `getMunicipalityById('NP-M2701')` | 50,000 | 5.15 ms | 4.31 ms | 5.45 ms | 7.68 ms | **9,700,827 ops/s** |
-| `getMunicipalities({ districtId })` | 20,000 | 3.30 ms | 3.22 ms | 4.57 ms | 9.31 ms | **6,069,619 ops/s** |
-| `getWards({ municipalityId })` | 20,000 | 7.60 ms | 7.28 ms | 9.71 ms | 18.12 ms | **2,630,160 ops/s** |
-| `getLocalities({ municipalityId })` | 20,000 | 3.05 ms | 2.93 ms | 4.09 ms | 8.08 ms | **6,556,517 ops/s** |
-| `searchLocations('Bhairahawa')` | 5,000 | 1011.50 ms | 1005.18 ms | 1385.96 ms | 2552.20 ms | **4,943 ops/s** |
-| `searchLocations('पोखरा')` | 5,000 | 1126.94 ms | 1111.58 ms | 1574.70 ms | 3371.09 ms | **4,437 ops/s** |
-| `validateAddress(valid)` | 10,000 | 1123.23 ms | 1101.87 ms | 1160.14 ms | 1284.03 ms | **8,903 ops/s** |
-| `matchReverseGeocodeDetailed()` | 5,000 | 252.44 ms | 249.14 ms | 264.71 ms | 313.51 ms | **19,806 ops/s** |
+| `getProvinces()` | 50,000 | 3.34 ms | 6.82 ms | 1.95 ms | 11.20 ms | **14,982,171 ops/s** |
+| `getProvinceById('NP-P3')` | 50,000 | 6.93 ms | 11.77 ms | 5.51 ms | 13.26 ms | **7,218,549 ops/s** |
+| `getDistrictById('NP-D27')` | 50,000 | 7.20 ms | 11.16 ms | 5.60 ms | 14.94 ms | **6,940,492 ops/s** |
+| `getDistricts({ provinceId })` | 20,000 | 4.00 ms | 6.59 ms | 2.94 ms | 10.08 ms | **4,995,255 ops/s** |
+| `getMunicipalityById('NP-M2701')` | 50,000 | 8.51 ms | 12.03 ms | 5.08 ms | 12.40 ms | **5,872,680 ops/s** |
+| `getMunicipalities({ districtId })` | 20,000 | 4.37 ms | 6.67 ms | 3.15 ms | 8.14 ms | **4,581,062 ops/s** |
+| `getWards({ municipalityId })` | 20,000 | 9.92 ms | 14.05 ms | 8.02 ms | 22.78 ms | **2,016,759 ops/s** |
+| `getLocalities({ municipalityId })` | 20,000 | 3.09 ms | 5.19 ms | 2.95 ms | 10.29 ms | **6,472,282 ops/s** |
+| `searchLocations('Bhairahawa')` | 5,000 | 1023.73 ms | 3175.98 ms | 992.33 ms | 3235.52 ms | **4,884 ops/s** |
+| `searchLocations('पोखरा')` | 5,000 | 1139.41 ms | 2535.44 ms | 1122.55 ms | 2538.96 ms | **4,388 ops/s** |
+| `validateAddress(valid)` | 10,000 | 3085.59 ms | 11151.09 ms | 1152.71 ms | 11261.50 ms | **3,241 ops/s** |
+| `matchReverseGeocodeDetailed()` | 5,000 | 262.01 ms | 288.76 ms | 254.66 ms | 385.13 ms | **19,083 ops/s** |
 
-**Heap Delta:** `1.61 MB` across all benchmark suites.
-
----
-
-## Key Optimizations Applied
-1. **O(1) Parent-ID `Map` Indexes:** `districtsByProvinceId`, `municipalitiesByDistrictId`, `municipalitiesByProvinceId`, and `localitiesByMunicipalityId` eliminate linear scans on filtered lookups.
-2. **Cached Frozen `Ward` Arrays:** `wardCacheByMunicipality` builds and freezes each municipality's wards once on first access, eliminating repeated object allocations.
-3. **Pre-Normalized Search Index:** `INDEXED_ENTRIES` normalizes (`NFC`, trim, lowercase) all candidate strings once at module load instead of ~3,400 normalizations per `searchLocations` call.
+**Heap Delta:** `-0.08 MB` across all benchmark suites (after GC).

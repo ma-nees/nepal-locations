@@ -375,9 +375,17 @@ export interface ReverseGeocodeCandidate {
   nameNp: string;
 }
 
+export interface ReverseGeocodeLevelMatch {
+  matched: boolean;
+  ambiguous: boolean;
+  method: "exact" | "alias" | "fuzzy" | "none";
+  /** Heuristic per-level quality score in [0, 1]. */
+  confidence: number;
+}
+
 /**
  * Detailed reverse-geocode matching result with provenance, ambiguity candidates,
- * and heuristic match-quality score (not a statistical probability).
+ * independent per-level match details, and heuristic match-quality score.
  */
 export interface DetailedReverseGeocodeResult {
   matched: {
@@ -399,9 +407,15 @@ export interface DetailedReverseGeocodeResult {
     district: boolean;
     municipality: boolean;
   };
+  levels: {
+    province: ReverseGeocodeLevelMatch;
+    district: ReverseGeocodeLevelMatch;
+    municipality: ReverseGeocodeLevelMatch;
+    locality: ReverseGeocodeLevelMatch;
+  };
   candidates: ReverseGeocodeCandidate[];
   matchMethod: "exact" | "alias" | "fuzzy" | "none";
-  /** Heuristic match-quality score in [0, 1] (1.0 exact, 0.85 alias, 0.6 fuzzy, 0.3 ambiguous, 0 unmatched). */
+  /** Heuristic aggregate match-quality score in [0, 1] (1.0 exact, 0.85 alias, 0.6 fuzzy, 0.3 ambiguous, 0 unmatched). */
   confidence: number;
   missingFields: Array<"state" | "district" | "city" | "tole" | "street">;
   legacy: ReverseGeocodeResult;

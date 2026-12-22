@@ -28,6 +28,7 @@ export type {
   ProvenanceConfidence,
   Province,
   ReverseGeocodeCandidate,
+  ReverseGeocodeLevelMatch,
   ReverseGeocodeResult,
   SearchOptions,
   SearchResultItem,

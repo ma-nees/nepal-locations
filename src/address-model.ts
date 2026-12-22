@@ -31,6 +31,7 @@ import type {
   NominatimAddress,
   Province,
   ReverseGeocodeCandidate,
+  ReverseGeocodeLevelMatch,
   ReverseGeocodeResult,
 } from "./types/index.js";
 import {
@@ -410,11 +411,24 @@ export function formatNepalAddress(
 export function matchReverseGeocodeDetailed(
   address: NominatimAddress,
 ): DetailedReverseGeocodeResult {
+  const emptyLevel: ReverseGeocodeLevelMatch = {
+    matched: false,
+    ambiguous: false,
+    method: "none",
+    confidence: 0,
+  };
+
   if (!address || typeof address !== "object") {
     return {
       matched: {},
       unmatched: {},
       ambiguous: { province: false, district: false, municipality: false },
+      levels: {
+        province: { ...emptyLevel },
+        district: { ...emptyLevel },
+        municipality: { ...emptyLevel },
+        locality: { ...emptyLevel },
+      },
       candidates: [],
       matchMethod: "none",
       confidence: 0,
@@ -467,11 +481,11 @@ export function matchReverseGeocodeDetailed(
 
   const allProvinces = getProvinces();
   const candidates: ReverseGeocodeCandidate[] = [];
-  let matchMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
 
-  // 1. Province matching (exact -> fuzzy, with ambiguity detection)
+  // 1. Province matching (independent level state)
   let matchedProvince: Province | undefined;
   let ambiguousProvince = false;
+  let provinceMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
   if (normState) {
     const exactProvs = allProvinces.filter(
       (p) =>
@@ -480,7 +494,7 @@ export function matchReverseGeocodeDetailed(
     );
     if (exactProvs.length === 1) {
       matchedProvince = exactProvs[0];
-      matchMethod = "exact";
+      provinceMethod = "exact";
     } else if (exactProvs.length > 1) {
       ambiguousProvince = true;
       for (const p of exactProvs) {
@@ -498,7 +512,7 @@ export function matchReverseGeocodeDetailed(
       });
       if (fuzzyProvs.length === 1) {
         matchedProvince = fuzzyProvs[0];
-        matchMethod = "fuzzy";
+        provinceMethod = "fuzzy";
       } else if (fuzzyProvs.length > 1) {
         ambiguousProvince = true;
         for (const p of fuzzyProvs) {
@@ -513,9 +527,10 @@ export function matchReverseGeocodeDetailed(
     }
   }
 
-  // 2. District matching (exact -> alias -> fuzzy, with ambiguity detection)
+  // 2. District matching (independent level state)
   let matchedDistrict: District | undefined;
   let ambiguousDistrict = false;
+  let districtMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
   const searchProvinces = matchedProvince ? [matchedProvince] : allProvinces;
 
   if (normDistrict) {
@@ -553,12 +568,12 @@ export function matchReverseGeocodeDetailed(
       if (matchedDistrict && !matchedProvince) {
         matchedProvince = getProvinceById(matchedDistrict.provinceId);
       }
-      if (exactDists.length === 1) matchMethod = "exact";
-      else if (aliasDists.length === 1 && matchMethod !== "exact") {
-        matchMethod = "alias";
-      } else if (matchMethod === "none") {
-        matchMethod = "fuzzy";
-      }
+      districtMethod =
+        exactDists.length === 1
+          ? "exact"
+          : aliasDists.length === 1
+            ? "alias"
+            : "fuzzy";
     } else if (chosenDists.length > 1) {
       ambiguousDistrict = true;
       for (const d of chosenDists) {
@@ -572,9 +587,10 @@ export function matchReverseGeocodeDetailed(
     }
   }
 
-  // 3. Municipality matching (exact -> alias -> fuzzy, with ambiguity detection)
+  // 3. Municipality matching (independent level state)
   let matchedMunicipality: Municipality | undefined;
   let ambiguousMunicipality = false;
+  let municipalityMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
 
   if (normCity) {
     const cityQueries = expandSearchQueries(normCity);
@@ -622,12 +638,12 @@ export function matchReverseGeocodeDetailed(
         if (!matchedProvince && matchedDistrict) {
           matchedProvince = getProvinceById(matchedDistrict.provinceId);
         }
-        if (exactMunis.length === 1) matchMethod = "exact";
-        else if (aliasMunis.length === 1 && matchMethod !== "exact") {
-          matchMethod = "alias";
-        } else if (matchMethod === "none") {
-          matchMethod = "fuzzy";
-        }
+        municipalityMethod =
+          exactMunis.length === 1
+            ? "exact"
+            : aliasMunis.length === 1
+              ? "alias"
+              : "fuzzy";
       }
     } else if (chosenMunis.length > 1) {
       ambiguousMunicipality = true;
@@ -642,24 +658,106 @@ export function matchReverseGeocodeDetailed(
     }
   }
 
-  // 4. Locality matching within matched municipality
+  // 4. Locality matching within matched municipality (independent level state)
   let matchedLocality: Locality | undefined;
+  let localityMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
   if (matchedMunicipality && toleRaw) {
     const nTole = normalizeGeoText(toleRaw);
     const toleQueries = expandSearchQueries(nTole);
     const munLocalities = getLocalities({
       municipalityId: matchedMunicipality.id,
     });
-    matchedLocality =
-      munLocalities.find((l) => {
+    const exactLoc = munLocalities.find(
+      (l) => normalizeGeoText(l.name) === nTole,
+    );
+    if (exactLoc) {
+      matchedLocality = exactLoc;
+      localityMethod = "exact";
+    } else {
+      const aliasLoc = munLocalities.find((l) => {
         const nt = normalizeGeoText(l.name);
         return toleQueries.some((q) => nt === q);
-      }) ??
-      munLocalities.find((l) => {
-        const nt = normalizeGeoText(l.name);
-        return nTole.length >= 4 && (nTole.includes(nt) || nt.includes(nTole));
       });
+      if (aliasLoc) {
+        matchedLocality = aliasLoc;
+        localityMethod = "alias";
+      } else {
+        const fuzzyLoc = munLocalities.find((l) => {
+          const nt = normalizeGeoText(l.name);
+          return (
+            nTole.length >= 4 &&
+            nt.length >= 4 &&
+            (nTole.includes(nt) || nt.includes(nTole))
+          );
+        });
+        if (fuzzyLoc) {
+          matchedLocality = fuzzyLoc;
+          localityMethod = "fuzzy";
+        }
+      }
+    }
   }
+
+  const scoreLevel = (
+    matched: boolean,
+    ambiguous: boolean,
+    method: "exact" | "alias" | "fuzzy" | "none",
+  ): ReverseGeocodeLevelMatch => {
+    let confidence = 0;
+    if (ambiguous) confidence = 0.3;
+    else if (method === "exact") confidence = 1.0;
+    else if (method === "alias") confidence = 0.85;
+    else if (method === "fuzzy") confidence = 0.6;
+    return { matched, ambiguous, method, confidence };
+  };
+
+  const levels = {
+    province: scoreLevel(
+      Boolean(matchedProvince),
+      ambiguousProvince,
+      provinceMethod,
+    ),
+    district: scoreLevel(
+      Boolean(matchedDistrict),
+      ambiguousDistrict,
+      districtMethod,
+    ),
+    municipality: scoreLevel(
+      Boolean(matchedMunicipality),
+      ambiguousMunicipality,
+      municipalityMethod,
+    ),
+    locality: scoreLevel(Boolean(matchedLocality), false, localityMethod),
+  };
+
+  const activeMethods = [
+    provinceMethod,
+    districtMethod,
+    municipalityMethod,
+    localityMethod,
+  ].filter((m) => m !== "none");
+
+  let matchMethod: "exact" | "alias" | "fuzzy" | "none" = "none";
+  if (activeMethods.includes("fuzzy")) matchMethod = "fuzzy";
+  else if (activeMethods.includes("alias")) matchMethod = "alias";
+  else if (activeMethods.includes("exact")) matchMethod = "exact";
+
+  const anyAmbiguous =
+    ambiguousProvince || ambiguousDistrict || ambiguousMunicipality;
+
+  const activeScores = [
+    levels.province,
+    levels.district,
+    levels.municipality,
+  ]
+    .filter((l) => l.matched || l.ambiguous)
+    .map((l) => l.confidence);
+
+  const confidence = anyAmbiguous
+    ? 0.3
+    : activeScores.length > 0
+      ? Math.min(...activeScores)
+      : 0;
 
   const provinceName = matchedProvince?.name ?? stateRaw;
   const districtName =
@@ -667,15 +765,6 @@ export function matchReverseGeocodeDetailed(
     (districtRaw ? districtRaw.replace(/\s*District$/i, "").trim() : "");
   const municipalityName = matchedMunicipality?.name ?? cityRaw;
   const toleName = matchedLocality?.name ?? toleRaw;
-
-  const anyAmbiguous =
-    ambiguousProvince || ambiguousDistrict || ambiguousMunicipality;
-
-  let confidence = 0;
-  if (anyAmbiguous) confidence = 0.3;
-  else if (matchMethod === "exact") confidence = 1.0;
-  else if (matchMethod === "alias") confidence = 0.85;
-  else if (matchMethod === "fuzzy") confidence = 0.6;
 
   const legacy: ReverseGeocodeResult = {
     province: provinceName,
@@ -710,6 +799,7 @@ export function matchReverseGeocodeDetailed(
       district: ambiguousDistrict,
       municipality: ambiguousMunicipality,
     },
+    levels,
     candidates,
     matchMethod,
     confidence,

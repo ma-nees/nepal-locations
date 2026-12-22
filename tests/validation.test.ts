@@ -101,9 +101,30 @@ describe("dataset integrity validation", () => {
     expect(issues.some((i) => i.code === "MISSING_LOCALITY_PROVENANCE")).toBe(true);
 
     const report = validateDatasets();
-    expect(
-      report.warnings.every((w) => w.category === "requires_verification"),
-    ).toBe(true);
+    expect(report.warnings.every((w) => w.category === "requires_verification")).toBe(true);
     expect(report.infos.every((i) => i.category === "expected")).toBe(true);
+  });
+
+  it("detects country bilingual error, duplicate province name, and missing headquarters", () => {
+    const badCountryIssues = validateCountry(
+      { ...country, id: "XX" as unknown as "NP", name: "" },
+      { provinces: 7, districts: 77, municipalities: 753, wards: 6743 },
+    );
+    expect(badCountryIssues.some((i) => i.code === "INVALID_COUNTRY_ID")).toBe(true);
+    expect(badCountryIssues.some((i) => i.code === "MISSING_BILINGUAL_NAME")).toBe(true);
+
+    const dupProvReport = validateDatasets({
+      country,
+      provinces: [
+        { ...provinces[0]!, headquarters: "" },
+        { ...provinces[1]!, name: provinces[0]!.name },
+        ...provinces.slice(2),
+      ],
+      districts,
+      municipalities,
+      localities,
+    });
+    expect(dupProvReport.errors.some((e) => e.code === "DUPLICATE_NAME")).toBe(true);
+    expect(dupProvReport.warnings.some((w) => w.code === "MISSING_HEADQUARTERS")).toBe(true);
   });
 });
