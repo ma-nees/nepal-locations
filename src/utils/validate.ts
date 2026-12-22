@@ -258,6 +258,30 @@ export function validateDistricts(
         message: `District "${dist.id}" (${dist.name}) references unknown provinceId "${dist.provinceId}".`,
       });
     }
+
+    if (
+      dist.ecologicalBelt !== "Mountain" &&
+      dist.ecologicalBelt !== "Hill" &&
+      dist.ecologicalBelt !== "Terai"
+    ) {
+      issues.push({
+        severity: "error",
+        code: "INVALID_ECOLOGICAL_BELT",
+        entityType: "district",
+        entityId: dist.id,
+        message: `District "${dist.id}" has invalid ecologicalBelt "${String(dist.ecologicalBelt)}".`,
+      });
+    }
+
+    if (dist.postalCode !== undefined && !/^\d{5}$/.test(dist.postalCode)) {
+      issues.push({
+        severity: "error",
+        code: "INVALID_POSTAL_CODE",
+        entityType: "district",
+        entityId: dist.id,
+        message: `District "${dist.id}" has invalid 5-digit postalCode "${dist.postalCode}".`,
+      });
+    }
   }
 
   if (districts.length !== EXPECTED_COUNTS.districts) {

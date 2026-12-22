@@ -27,6 +27,10 @@ export function getDistricts(filter?: DistrictFilter): District[] {
     result = result.filter((d) => d.provinceId === prov.id);
   }
 
+  if (filter?.ecologicalBelt !== undefined) {
+    result = result.filter((d) => d.ecologicalBelt === filter.ecologicalBelt);
+  }
+
   return applyPagination(result, filter);
 }
 

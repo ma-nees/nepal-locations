@@ -228,7 +228,8 @@ export function validateAddress(
     postalCode:
       input.postalCode?.trim() ||
       localityRecord?.postalCode ||
-      municipality.postalCode,
+      municipality.postalCode ||
+      district.postalCode,
     coordinates:
       input.coordinates ||
       localityRecord?.coordinates ||

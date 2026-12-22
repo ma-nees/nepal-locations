@@ -7,6 +7,8 @@ export type {
   DatasetMetadata,
   District,
   DistrictFilter,
+  EcologicalBelt,
+  EcologicalBeltNepali,
   LocalGovernmentType,
   LocalGovernmentTypeNepali,
   Locality,

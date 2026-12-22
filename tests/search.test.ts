@@ -58,4 +58,18 @@ describe("searchLocations", () => {
 
     expect(searchLocations("zzzznonexistentlocation")).toEqual([]);
   });
+
+  it("supports smart Romanized and abbreviation search", () => {
+    const ktm = searchLocations("Ktm");
+    expect(ktm.some((r) => r.name === "Kathmandu")).toBe(true);
+
+    const pkr = searchLocations("Pkr");
+    expect(pkr.some((r) => r.name === "Pokhara Metropolitan City")).toBe(true);
+
+    const boudha = searchLocations("Boudha");
+    expect(boudha.some((r) => r.name === "Bouddha")).toBe(true);
+
+    const metro = searchLocations("kathmandu mahanagarpalika");
+    expect(metro.some((r) => r.name === "Kathmandu Metropolitan City")).toBe(true);
+  });
 });

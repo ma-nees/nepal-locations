@@ -147,7 +147,8 @@ const bagmati = getProvinceById("NP-P3");
 const koshi = getProvinceByName("कोशी प्रदेश");
 
 const bagmatiDistricts = getDistricts({ provinceId: "NP-P3" }); // 13 districts
-const ktm = getDistrictById("NP-D27");
+const mountainDistricts = getDistricts({ ecologicalBelt: "Mountain" }); // 21 districts (Mountain / Hill / Terai)
+const ktm = getDistrictById("NP-D27"); // includes ecologicalBelt & 5-digit postalCode ("44600")
 const rukumEast = getDistrictByName("EasternRukum"); // Handles spacing variations
 ```
 
@@ -190,6 +191,11 @@ const kathmandu = getDistrictByName("काठमाडौँ");
 const pokharaResults = searchLocations("पोखरा");
 const ruralResults = searchLocations("हतुवागढी गाउँपालिका");
 const bhairahawa = searchLocations("Bhairahawa");
+
+// Smart abbreviations & Romanized variants
+const ktmAbbrev = searchLocations("Ktm"); // Kathmandu
+const pkrAbbrev = searchLocations("Pkr"); // Pokhara
+const boudhaAlias = searchLocations("Boudha"); // Matches Bouddha
 
 // Filter by entity type and administrative classification
 const metros = searchLocations("a", {

@@ -28,6 +28,51 @@ export function normalizeKey(value?: string): string {
   return (value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+const SEARCH_ALIASES: Record<string, string[]> = {
+  ktm: ["kathmandu"],
+  pkr: ["pokhara"],
+  pokhra: ["pokhara"],
+  bkt: ["bhaktapur"],
+  llt: ["lalitpur"],
+  brt: ["biratnagar"],
+  btl: ["butwal"],
+  bwa: ["bhairahawa"],
+  jkp: ["janakpurdham", "janakpur"],
+  npj: ["nepalgunj"],
+  kavre: ["kavrepalanchok"],
+  boudha: ["bouddha"],
+  bouddha: ["boudha"],
+  gaupalika: ["rural municipality"],
+  gaunpalika: ["rural municipality"],
+  nagarpalika: ["municipality"],
+  upamahanagarpalika: ["sub-metropolitan city"],
+  mahanagarpalika: ["metropolitan city"],
+  easternrukum: ["eastern rukum"],
+  westernrukum: ["western rukum"],
+};
+
+/**
+ * Expands a normalized search query with common Nepali abbreviations and Romanized spelling variants.
+ */
+export function expandSearchQueries(normalizedQuery: string): string[] {
+  if (!normalizedQuery) return [];
+  const variants = new Set<string>([normalizedQuery]);
+
+  const direct = SEARCH_ALIASES[normalizedQuery];
+  if (direct) {
+    for (const v of direct) variants.add(v);
+  }
+
+  // Replace word-level aliases (e.g. "kathmandu mahanagarpalika" -> "kathmandu metropolitan city")
+  const tokens = normalizedQuery.split(" ");
+  if (tokens.length > 1) {
+    const replaced = tokens.map((t) => SEARCH_ALIASES[t]?.[0] ?? t).join(" ");
+    if (replaced !== normalizedQuery) variants.add(replaced);
+  }
+
+  return [...variants];
+}
+
 /**
  * Strips common English and Nepali administrative suffixes for fuzzy matching.
  */

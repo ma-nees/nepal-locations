@@ -42,6 +42,16 @@ export interface Province {
 }
 
 /**
+ * Official ecological belt classification of Nepal's 77 districts (NSO / CBS Census).
+ */
+export type EcologicalBelt = "Mountain" | "Hill" | "Terai";
+
+/**
+ * Nepali ecological belt classification.
+ */
+export type EcologicalBeltNepali = "हिमाल" | "पहाड" | "तराई";
+
+/**
  * District-level administrative division (77 total in Nepal).
  */
 export interface District {
@@ -51,6 +61,9 @@ export interface District {
   headquarters: string;
   headquartersNp: string;
   provinceId: string;
+  ecologicalBelt: EcologicalBelt;
+  ecologicalBeltNp: EcologicalBeltNepali;
+  postalCode?: string;
   coordinates?: Coordinates;
 }
 
@@ -187,6 +200,7 @@ export interface PaginatedResult<T> {
 export interface DistrictFilter extends PaginationOptions {
   provinceId?: string;
   provinceName?: string;
+  ecologicalBelt?: EcologicalBelt;
 }
 
 /**

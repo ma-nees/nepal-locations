@@ -9,7 +9,12 @@
     },
     {
       "name": "National Statistics Office (NSO / CBS Nepal)",
-      "description": "Administrative division names, classifications, and ward counts."
+      "description": "Administrative division names, classifications, ward counts, and 21 Mountain / 35 Hill / 21 Terai ecological belt classifications."
+    },
+    {
+      "name": "General Post Office (GPO) / Postal Services Department, Nepal",
+      "url": "https://gpo.gov.np",
+      "description": "Official 5-digit District Post Office (DPO) postal codes for all 77 districts."
     }
   ],
   "counts": {

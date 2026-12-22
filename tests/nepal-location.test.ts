@@ -80,6 +80,13 @@ describe("nepal-locations administrative hierarchy", () => {
 
     const ktm = getDistrictByName("Kathmandu");
     expect(ktm?.nameNp).toBe("काठमाडौँ");
+    expect(ktm?.ecologicalBelt).toBe("Hill");
+    expect(ktm?.ecologicalBeltNp).toBe("पहाड");
+    expect(ktm?.postalCode).toBe("44600");
+    expect(getDistricts({ ecologicalBelt: "Mountain" })).toHaveLength(21);
+    expect(getDistricts({ ecologicalBelt: "Hill" })).toHaveLength(35);
+    expect(getDistricts({ ecologicalBelt: "Terai" })).toHaveLength(21);
+    expect(allDistricts.every((d) => /^\d{5}$/.test(d.postalCode ?? ""))).toBe(true);
     expect(getDistrictByName("काठमाडौँ")?.id).toBe(ktm?.id);
     expect(getDistrictByName("EasternRukum")?.name).toBe("Eastern Rukum");
     expect(getDistrictById("NP-D999")).toBeUndefined();

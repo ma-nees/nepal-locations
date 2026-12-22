@@ -5,7 +5,10 @@
     "nameNp": "भोजपुर",
     "headquarters": "Bhojpur",
     "headquartersNp": "भोजपुर",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "57000"
   },
   {
     "id": "NP-D02",
@@ -13,7 +16,10 @@
     "nameNp": "धनकुटा",
     "headquarters": "Dhankuta",
     "headquartersNp": "धनकुटा",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "56800"
   },
   {
     "id": "NP-D03",
@@ -21,7 +27,10 @@
     "nameNp": "इलाम",
     "headquarters": "Ilam",
     "headquartersNp": "ईलाम",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "57300"
   },
   {
     "id": "NP-D04",
@@ -29,7 +38,10 @@
     "nameNp": "झापा",
     "headquarters": "Bhadrapur",
     "headquartersNp": "झापा",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "57200"
   },
   {
     "id": "NP-D05",
@@ -37,7 +49,10 @@
     "nameNp": "खोटाँग",
     "headquarters": "Diktel",
     "headquartersNp": "खोटांग",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "56200"
   },
   {
     "id": "NP-D06",
@@ -45,7 +60,10 @@
     "nameNp": "मोरंग",
     "headquarters": "Biratnagar",
     "headquartersNp": "मोरंग",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "56600"
   },
   {
     "id": "NP-D07",
@@ -53,7 +71,10 @@
     "nameNp": "ओखलढुंगा",
     "headquarters": "Siddhicharan",
     "headquartersNp": "सिद्धिचरण",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "56100"
   },
   {
     "id": "NP-D08",
@@ -61,7 +82,10 @@
     "nameNp": "पांचथर",
     "headquarters": "Phidim",
     "headquartersNp": "फिदिम",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "57400"
   },
   {
     "id": "NP-D09",
@@ -69,7 +93,10 @@
     "nameNp": "संखुवासभा",
     "headquarters": "Khandbari",
     "headquartersNp": "खाँदबारी",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "56900"
   },
   {
     "id": "NP-D10",
@@ -77,7 +104,10 @@
     "nameNp": "सोलुखुम्बू",
     "headquarters": "Salleri",
     "headquartersNp": "सल्लेरी",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "56000"
   },
   {
     "id": "NP-D11",
@@ -85,7 +115,10 @@
     "nameNp": "सुनसरी",
     "headquarters": "Inaruwa",
     "headquartersNp": "इनरुवा",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "56700"
   },
   {
     "id": "NP-D12",
@@ -93,7 +126,10 @@
     "nameNp": "ताप्लेजुंग",
     "headquarters": "Taplejung",
     "headquartersNp": "ताप्लेजुंग",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "57500"
   },
   {
     "id": "NP-D13",
@@ -101,7 +137,10 @@
     "nameNp": "तेह्रथुम",
     "headquarters": "Myanglung",
     "headquartersNp": "म्यांगलुङ्ग",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "57100"
   },
   {
     "id": "NP-D14",
@@ -109,7 +148,10 @@
     "nameNp": "उदयपुर",
     "headquarters": "Gaighat",
     "headquartersNp": "गाईघाट",
-    "provinceId": "NP-P1"
+    "provinceId": "NP-P1",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "56300"
   },
   {
     "id": "NP-D15",
@@ -117,7 +159,10 @@
     "nameNp": "पर्सा",
     "headquarters": "Birgunj",
     "headquartersNp": "विरगंज",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "44300"
   },
   {
     "id": "NP-D16",
@@ -125,7 +170,10 @@
     "nameNp": "बारा",
     "headquarters": "Kalaiya",
     "headquartersNp": "कलैया",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "44400"
   },
   {
     "id": "NP-D17",
@@ -133,7 +181,10 @@
     "nameNp": "रौतहट",
     "headquarters": "Gaur",
     "headquartersNp": "गौर",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "44500"
   },
   {
     "id": "NP-D18",
@@ -141,7 +192,10 @@
     "nameNp": "सर्लाही",
     "headquarters": "Malangawa",
     "headquartersNp": "मलंगवा",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "45800"
   },
   {
     "id": "NP-D19",
@@ -149,7 +203,10 @@
     "nameNp": "सिराहा",
     "headquarters": "Siraha",
     "headquartersNp": "सिरहा",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "56500"
   },
   {
     "id": "NP-D20",
@@ -157,7 +214,10 @@
     "nameNp": "धनुषा",
     "headquarters": "Janakpur",
     "headquartersNp": "जनकपुर",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "45600"
   },
   {
     "id": "NP-D21",
@@ -165,7 +225,10 @@
     "nameNp": "सप्तरी",
     "headquarters": "Rajbiraj",
     "headquartersNp": "राजविराज",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "56400"
   },
   {
     "id": "NP-D22",
@@ -173,7 +236,10 @@
     "nameNp": "महोत्तरी",
     "headquarters": "Jaleshwar",
     "headquartersNp": "जलेश्वर",
-    "provinceId": "NP-P2"
+    "provinceId": "NP-P2",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "45700"
   },
   {
     "id": "NP-D23",
@@ -181,7 +247,10 @@
     "nameNp": "भक्तपुर",
     "headquarters": "Bhaktapur",
     "headquartersNp": "भक्तपुर",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "44800"
   },
   {
     "id": "NP-D24",
@@ -189,7 +258,10 @@
     "nameNp": "चितवन",
     "headquarters": "Bharatpur",
     "headquartersNp": "भरतपुर",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "44200"
   },
   {
     "id": "NP-D25",
@@ -197,7 +269,10 @@
     "nameNp": "धादिंङ्ग",
     "headquarters": "Nilkantha",
     "headquartersNp": "निलकण्ठ",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "45100"
   },
   {
     "id": "NP-D26",
@@ -205,7 +280,10 @@
     "nameNp": "दोलखा",
     "headquarters": "Bhimeshwar",
     "headquartersNp": "भिमेश्वर",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "45500"
   },
   {
     "id": "NP-D27",
@@ -213,7 +291,10 @@
     "nameNp": "काठमाडौँ",
     "headquarters": "Kathmandu",
     "headquartersNp": "काठमाडौँ",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "44600"
   },
   {
     "id": "NP-D28",
@@ -221,7 +302,10 @@
     "nameNp": "काभ्रेपलान्चोक",
     "headquarters": "Dhulikhel",
     "headquartersNp": "धुलिखेल",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "45200"
   },
   {
     "id": "NP-D29",
@@ -229,7 +313,10 @@
     "nameNp": "ललितपुर",
     "headquarters": "Lalitpur",
     "headquartersNp": "ललितपुर",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "44700"
   },
   {
     "id": "NP-D30",
@@ -237,7 +324,10 @@
     "nameNp": "मकवानपुर",
     "headquarters": "Hetauda",
     "headquartersNp": "हेटौडा",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "44100"
   },
   {
     "id": "NP-D31",
@@ -245,7 +335,10 @@
     "nameNp": "नुवाकोट",
     "headquarters": "Bidur",
     "headquartersNp": "बिदुर",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "44900"
   },
   {
     "id": "NP-D32",
@@ -253,7 +346,10 @@
     "nameNp": "रामेछाप",
     "headquarters": "Manthali",
     "headquartersNp": "मन्थली",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "45400"
   },
   {
     "id": "NP-D33",
@@ -261,7 +357,10 @@
     "nameNp": "रसुवा",
     "headquarters": "Dhunche",
     "headquartersNp": "धुन्चे",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "45000"
   },
   {
     "id": "NP-D34",
@@ -269,7 +368,10 @@
     "nameNp": "सिन्धुली",
     "headquarters": "Kamalamai",
     "headquartersNp": "कमलामाई",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "45900"
   },
   {
     "id": "NP-D35",
@@ -277,7 +379,10 @@
     "nameNp": "सिन्धुपाल्चोक",
     "headquarters": "Chautara",
     "headquartersNp": "चौतारा",
-    "provinceId": "NP-P3"
+    "provinceId": "NP-P3",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "45300"
   },
   {
     "id": "NP-D36",
@@ -285,7 +390,10 @@
     "nameNp": "बागलुङ",
     "headquarters": "Baglung",
     "headquartersNp": "बाग्लुंग",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "33300"
   },
   {
     "id": "NP-D37",
@@ -293,7 +401,10 @@
     "nameNp": "गोरखा",
     "headquarters": "Gorkha",
     "headquartersNp": "गोर्खा",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "34000"
   },
   {
     "id": "NP-D38",
@@ -301,7 +412,10 @@
     "nameNp": "कास्की",
     "headquarters": "Pokhara",
     "headquartersNp": "पोखरा",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "33700"
   },
   {
     "id": "NP-D39",
@@ -309,7 +423,10 @@
     "nameNp": "लमजुङ",
     "headquarters": "Besisahar",
     "headquartersNp": "बेशीसहर",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "33600"
   },
   {
     "id": "NP-D40",
@@ -317,7 +434,10 @@
     "nameNp": "मनाङ",
     "headquarters": "Chame",
     "headquartersNp": "चामे",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "33500"
   },
   {
     "id": "NP-D41",
@@ -325,7 +445,10 @@
     "nameNp": "मुस्ताङ",
     "headquarters": "Jomsom",
     "headquartersNp": "जोमसोम",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "33100"
   },
   {
     "id": "NP-D42",
@@ -333,7 +456,10 @@
     "nameNp": "म्याग्दी",
     "headquarters": "Beni",
     "headquartersNp": "बेनी",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "33200"
   },
   {
     "id": "NP-D43",
@@ -341,7 +467,10 @@
     "nameNp": "नवलपुर",
     "headquarters": "Kawasoti",
     "headquartersNp": "कावासोती",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "33004"
   },
   {
     "id": "NP-D44",
@@ -349,7 +478,10 @@
     "nameNp": "पर्वत",
     "headquarters": "Kusma",
     "headquartersNp": "कुस्मा",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "33400"
   },
   {
     "id": "NP-D45",
@@ -357,7 +489,10 @@
     "nameNp": "स्याङग्जा",
     "headquarters": "Putalibazar",
     "headquartersNp": "पुतलीबजार",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "33800"
   },
   {
     "id": "NP-D46",
@@ -365,7 +500,10 @@
     "nameNp": "तनहुँ",
     "headquarters": "Damauli",
     "headquartersNp": "दमौली",
-    "provinceId": "NP-P4"
+    "provinceId": "NP-P4",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "33900"
   },
   {
     "id": "NP-D47",
@@ -373,7 +511,10 @@
     "nameNp": "कपिलवस्तु",
     "headquarters": "Taulihawa",
     "headquartersNp": "तौलिहवा",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "32800"
   },
   {
     "id": "NP-D48",
@@ -381,7 +522,10 @@
     "nameNp": "परासी",
     "headquarters": "Ramgram",
     "headquartersNp": "रामग्राम",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "33000"
   },
   {
     "id": "NP-D49",
@@ -389,7 +533,10 @@
     "nameNp": "रुपन्देही",
     "headquarters": "Siddharthanagar",
     "headquartersNp": "सिद्धार्थनगर",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "32900"
   },
   {
     "id": "NP-D50",
@@ -397,7 +544,10 @@
     "nameNp": "अर्घाखाँची",
     "headquarters": "Sandhikharka",
     "headquartersNp": "सन्धिखर्क",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "32700"
   },
   {
     "id": "NP-D51",
@@ -405,7 +555,10 @@
     "nameNp": "गुल्मी",
     "headquarters": "Tamghas",
     "headquartersNp": "तम्घास",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "32600"
   },
   {
     "id": "NP-D52",
@@ -413,7 +566,10 @@
     "nameNp": "पाल्पा",
     "headquarters": "Tansen",
     "headquartersNp": "तानसेन",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "32500"
   },
   {
     "id": "NP-D53",
@@ -421,7 +577,10 @@
     "nameNp": "दाङ",
     "headquarters": "Ghorahi",
     "headquartersNp": "घोराही",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "22400"
   },
   {
     "id": "NP-D54",
@@ -429,7 +588,10 @@
     "nameNp": "प्युठान",
     "headquarters": "Pyuthan",
     "headquartersNp": "प्युठान",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "22300"
   },
   {
     "id": "NP-D55",
@@ -437,7 +599,10 @@
     "nameNp": "रोल्पा",
     "headquarters": "Liwang",
     "headquartersNp": "लिवाङ्ग",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "22100"
   },
   {
     "id": "NP-D56",
@@ -445,7 +610,10 @@
     "nameNp": "पूर्वी रूकुम",
     "headquarters": "Rukumkot",
     "headquartersNp": "रुकुमकोट",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "22002"
   },
   {
     "id": "NP-D57",
@@ -453,7 +621,10 @@
     "nameNp": "बाँके",
     "headquarters": "Nepalganj",
     "headquartersNp": "नेपालगंज",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "21900"
   },
   {
     "id": "NP-D58",
@@ -461,7 +632,10 @@
     "nameNp": "बर्दिया",
     "headquarters": "Gulariya",
     "headquartersNp": "गुलरिया",
-    "provinceId": "NP-P5"
+    "provinceId": "NP-P5",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "21800"
   },
   {
     "id": "NP-D59",
@@ -469,7 +643,10 @@
     "nameNp": "रुकुम पश्चिम",
     "headquarters": "Musikot",
     "headquartersNp": "मुसिकोट",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "22000"
   },
   {
     "id": "NP-D60",
@@ -477,7 +654,10 @@
     "nameNp": "सल्यान",
     "headquarters": "Salyan",
     "headquartersNp": "सल्यान",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "22200"
   },
   {
     "id": "NP-D61",
@@ -485,7 +665,10 @@
     "nameNp": "डोल्पा",
     "headquarters": "Dunai",
     "headquartersNp": "दुनै",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "21400"
   },
   {
     "id": "NP-D62",
@@ -493,7 +676,10 @@
     "nameNp": "हुम्ला",
     "headquarters": "Simikot",
     "headquartersNp": "सिमिकोट",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "21000"
   },
   {
     "id": "NP-D63",
@@ -501,7 +687,10 @@
     "nameNp": "जुम्ला",
     "headquarters": "Chandannath",
     "headquartersNp": "चन्दननाथ",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "21200"
   },
   {
     "id": "NP-D64",
@@ -509,7 +698,10 @@
     "nameNp": "कालिकोट",
     "headquarters": "Manma",
     "headquartersNp": "मान्म",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "21300"
   },
   {
     "id": "NP-D65",
@@ -517,7 +709,10 @@
     "nameNp": "मुगु",
     "headquarters": "Gamgadhi",
     "headquartersNp": "गमगढी",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "21100"
   },
   {
     "id": "NP-D66",
@@ -525,7 +720,10 @@
     "nameNp": "सुर्खेत",
     "headquarters": "Birendranagar",
     "headquartersNp": "बिरेन्द्रनगर",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "21700"
   },
   {
     "id": "NP-D67",
@@ -533,7 +731,10 @@
     "nameNp": "दैलेख",
     "headquarters": "Dailekh",
     "headquartersNp": "दैलेख",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "21600"
   },
   {
     "id": "NP-D68",
@@ -541,7 +742,10 @@
     "nameNp": "जाजरकोट",
     "headquarters": "Khalanga",
     "headquartersNp": "खलंगा",
-    "provinceId": "NP-P6"
+    "provinceId": "NP-P6",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "21500"
   },
   {
     "id": "NP-D69",
@@ -549,7 +753,10 @@
     "nameNp": "दार्चुला",
     "headquarters": "Darchula",
     "headquartersNp": "दार्चुला",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "10100"
   },
   {
     "id": "NP-D70",
@@ -557,7 +764,10 @@
     "nameNp": "बझाङ",
     "headquarters": "Jayaprithvi",
     "headquartersNp": "जयप्रिथिवी",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "10500"
   },
   {
     "id": "NP-D71",
@@ -565,7 +775,10 @@
     "nameNp": "बाजुरा",
     "headquarters": "Badimalika",
     "headquartersNp": "बडिमालिका",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Mountain",
+    "ecologicalBeltNp": "हिमाल",
+    "postalCode": "10600"
   },
   {
     "id": "NP-D72",
@@ -573,7 +786,10 @@
     "nameNp": "बैतडी",
     "headquarters": "Dasharathchand",
     "headquartersNp": "दशरथचन्द",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "10200"
   },
   {
     "id": "NP-D73",
@@ -581,7 +797,10 @@
     "nameNp": "डोटी",
     "headquarters": "Dipayal Silgadhi",
     "headquartersNp": "दिपायल सिलगढी",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "10800"
   },
   {
     "id": "NP-D74",
@@ -589,7 +808,10 @@
     "nameNp": "अछाम",
     "headquarters": "Mangalsen",
     "headquartersNp": "मंगलसेन",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "10700"
   },
   {
     "id": "NP-D75",
@@ -597,7 +819,10 @@
     "nameNp": "डडेलधुरा",
     "headquarters": "Amargadhi",
     "headquartersNp": "अमरगढी",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Hill",
+    "ecologicalBeltNp": "पहाड",
+    "postalCode": "10300"
   },
   {
     "id": "NP-D76",
@@ -605,7 +830,10 @@
     "nameNp": "कञ्चनपुर",
     "headquarters": "Bheemdatta",
     "headquartersNp": "भीमदत्त",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "10400"
   },
   {
     "id": "NP-D77",
@@ -613,6 +841,9 @@
     "nameNp": "कैलाली",
     "headquarters": "Dhangadhi",
     "headquartersNp": "धनगढी",
-    "provinceId": "NP-P7"
+    "provinceId": "NP-P7",
+    "ecologicalBelt": "Terai",
+    "ecologicalBeltNp": "तराई",
+    "postalCode": "10900"
   }
 ]
