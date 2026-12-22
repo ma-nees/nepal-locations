@@ -67,7 +67,6 @@
 
   <!-- 3D Dual-Lit Himalayan Range -->
   <g opacity="0.9">
-    <!-- Far peaks -->
     <polygon points="80,340 230,235 310,340" fill="#1E293B"/>
     <polygon points="230,235 310,340 250,340" fill="#0F172A"/>
     <polygon points="230,235 204,254 228,259 248,250" fill="#E2E8F0" opacity="0.45"/>
@@ -81,6 +80,34 @@
     <polygon points="1030,230 998,253 1028,258 1053,247" fill="#E2E8F0" opacity="0.4"/>
   </g>
 
+  <!-- Stupa Silhouette on Ridge -->
+  <g transform="translate(744, 294)" opacity="0.85">
+    <rect x="0" y="34" width="44" height="10" rx="2" fill="#0F172A"/>
+    <path d="M6 34 C6 18 38 18 38 34 Z" fill="#1E293B"/>
+    <rect x="17" y="13" width="10" height="7" fill="#FBBF24" opacity="0.85"/>
+    <polygon points="22,2 17,13 27,13" fill="#F59E0B" opacity="0.9"/>
+    <circle cx="22" cy="1.5" r="1.5" fill="#FDE68A"/>
+  </g>
+
+  <!-- 5-Color Buddhist Prayer Flags (Lungta: Blue, White, Red, Green, Yellow) -->
+  <g opacity="0.92">
+    <path d="M610 195 Q795 255 970 118" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.2" fill="none"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-1.5 790 200; 1.5 790 200; -1.5 790 200" dur="4.5s" repeatCount="indefinite"/>
+      <polygon points="648,205 668,209 664,231 644,227" fill="#2563EB"/>
+      <polygon points="676,211 696,214 692,236 672,233" fill="#F8FAFC"/>
+      <polygon points="704,215 724,217 720,239 700,237" fill="#DC2626"/>
+      <polygon points="732,217 752,217 749,239 729,239" fill="#16A34A"/>
+      <polygon points="760,217 780,215 778,237 758,239" fill="#EAB308"/>
+
+      <polygon points="790,214 810,210 808,232 788,236" fill="#2563EB"/>
+      <polygon points="818,207 838,201 836,223 816,229" fill="#F8FAFC"/>
+      <polygon points="846,197 866,189 864,211 844,219" fill="#DC2626"/>
+      <polygon points="874,185 894,175 892,197 872,207" fill="#16A34A"/>
+      <polygon points="902,170 922,158 920,180 900,192" fill="#EAB308"/>
+    </g>
+  </g>
+
   <!-- Subtle Floating Stars / Nodes -->
   <g fill="#E2E8F0" opacity="0.45">
     <circle cx="95" cy="44" r="1.5"/>
@@ -92,13 +119,11 @@
 
   <!-- 3D Isometric Stacked Layer Cards (Right Side) -->
   <g filter="url(#shadow3d)" transform="translate(825, 96)">
-    <!-- Radar Pulse Ring under Stack -->
     <ellipse cx="148" cy="212" rx="115" ry="30" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" fill="none">
       <animate attributeName="rx" values="105;132;105" dur="4.2s" repeatCount="indefinite"/>
       <animate attributeName="stroke-opacity" values="0.35;0.05;0.35" dur="4.2s" repeatCount="indefinite"/>
     </ellipse>
 
-    <!-- Layer 3 (Bottom): Wards -->
     <g transform="translate(0, 140)">
       <path d="M148 0 L296 46 L148 92 L0 46 Z" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.6"/>
       <path d="M0 46 L148 92 L148 106 L0 60 Z" fill="#090F1D"/>
@@ -106,7 +131,6 @@
       <text x="148" y="52" text-anchor="middle" fill="#7DD3FC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">6,743 WARDS</text>
     </g>
 
-    <!-- Layer 2 (Middle): Local Levels -->
     <g transform="translate(0, 70)">
       <path d="M148 0 L296 46 L148 92 L0 46 Z" fill="#171E36" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1.6"/>
       <path d="M0 46 L148 92 L148 106 L0 60 Z" fill="#0E1324"/>
@@ -114,7 +138,6 @@
       <text x="148" y="52" text-anchor="middle" fill="#C7D2FE" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">753 LOCAL LEVELS</text>
     </g>
 
-    <!-- Layer 1 (Top): Provinces & Districts -->
     <g transform="translate(0, 0)">
       <path d="M148 0 L296 46 L148 92 L0 46 Z" fill="#2A1228" stroke="#FB7185" stroke-opacity="0.82" stroke-width="1.8"/>
       <path d="M0 46 L148 92 L148 106 L0 60 Z" fill="#1A0B19"/>
@@ -122,7 +145,6 @@
       <text x="148" y="52" text-anchor="middle" fill="#FECDD3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">7 PROVINCES · 77 DISTRICTS</text>
     </g>
 
-    <!-- Floating 3D Pin with gentle hover animation -->
     <g filter="url(#neonPin)" transform="translate(122, -46)">
       <animateTransform attributeName="transform" type="translate" values="122,-46; 122,-54; 122,-46" dur="3.4s" repeatCount="indefinite"/>
       <path d="M26 0C11.64 0 0 11.64 0 26C0 44.5 26 68 26 68C26 68 52 44.5 52 26C52 11.64 40.36 0 26 0Z" fill="url(#pinGrad)"/>
@@ -135,15 +157,12 @@
   <g filter="url(#shadow3d)" transform="translate(52, 54)">
     <rect width="716" height="292" rx="22" fill="url(#glassCard)" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-    <!-- Top Pill -->
     <rect x="34" y="30" width="224" height="28" rx="14" fill="#DC143C" fill-opacity="0.2" stroke="#FB7185" stroke-opacity="0.5"/>
     <text x="146" y="48" text-anchor="middle" fill="#FECDD3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">OFFLINE-FIRST · ZERO RUNTIME DEPS</text>
 
-    <!-- Title -->
     <text x="34" y="114" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.2">nepal-locations</text>
     <rect x="34" y="130" width="250" height="4.5" rx="2.25" fill="url(#accentBar)"/>
 
-    <!-- Subtitle -->
     <text x="34" y="170" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="500">
       Authoritative Nepal geographical &amp; administrative data for JS &amp; TS
     </text>
@@ -151,7 +170,6 @@
       English + नेपाली · Strict TypeScript · ESM &amp; CommonJS · Address Validation
     </text>
 
-    <!-- Bottom 3D Stat Pills -->
     <g transform="translate(34, 224)">
       <rect x="0" y="0" width="136" height="40" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#F43F5E" stroke-opacity="0.38"/>
       <text x="68" y="25" text-anchor="middle" fill="#FDA4AF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">7 Provinces</text>

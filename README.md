@@ -21,6 +21,8 @@
   <a href="#-data-sources--limitations">Data Sources</a>
 </p>
 
+<img src="https://raw.githubusercontent.com/ma-nees/nepal-locations/main/assets/prayer-flags.svg" alt="Nepali Buddhist prayer flags divider" width="100%" />
+
 </div>
 
 ---
